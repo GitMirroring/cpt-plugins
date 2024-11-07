@@ -1,0 +1,50 @@
+/* 
+    Copyright (C) 2024, Johannes Merten <coldemail@posteo.net>
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+    */
+
+//link the librarys
+si = library("signals.lib");
+ba = library("basics.lib");
+
+// a function for dry/wetness of a function (fx) in mono
+drywetmono(fx) = _ <:  * (dry),
+	        (fx * wet) :>_
+with {
+
+  // a slider for adjusting dry and wet of processing whole effect
+  wet = hslider("[0]dry-wet", 1, 0, 1, 0.01) : si.smoo;
+
+  //calculate dry
+  dry = (1-wet);
+};
+
+// a function for dry/wetness of a function (fx) in stereo
+drywetstereo(fx) = _,_ <: *(dry), *(dry) ,
+		 (fx : *(wet), *(wet)) :> _,_
+with {
+  // a slider for adjusting dry and wet of processing whole effect
+  wet = hslider("[0]dry-wet", 1, 0, 1, 0.01) : si.smoo;
+
+  //calculate dry
+  dry = (1-wet);
+};
+
+//input bargraph, i = number of channel 
+bargraphinput(i) = _ <: attach(_,abs : ba.linear2db : hbargraph("[-1]input %i",-60,0));
+
+//output bargraph, i = number of channel
+bargraphoutput(i) = _ <: attach(_,abs : ba.linear2db : hbargraph("[-2]output %i",-60,0));
+

@@ -1,0 +1,155 @@
+# Copyright (C) 2024, Johannes Merten
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+@prefix doap:  <http://usefulinc.com/ns/doap#> .
+@prefix foaf:  <http://xmlns.com/foaf/0.1/> .
+@prefix lv2:   <http://lv2plug.in/ns/lv2core#> .
+@prefix ui:    <http://lv2plug.in/ns/extensions/ui#> .
+@prefix epp:   <http://lv2plug.in/ns/ext/port-props#> .
+@prefix atom:  <http://lv2plug.in/ns/ext/atom#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix urid:  <http://lv2plug.in/ns/ext/urid#> .
+<https://faustlv2.bitbucket.io/cptresonance>
+       a lv2:Plugin ;
+       doap:name "cptresonance" ;
+       lv2:binary <cptresonance.so> ;
+       lv2:requiredFeature urid:map ;
+       lv2:optionalFeature epp:supportsStrictBounds ;
+       lv2:optionalFeature lv2:hardRTCapable ;
+       doap:maintainer [ foaf:name "Johannes Merten" ] ;
+       rdfs:comment "resonance filter" ;
+       doap:revision "0.11" ;
+       doap:license "GPL 3.0 or later" ;
+    lv2:port [
+	a lv2:OutputPort ;
+	a lv2:ControlPort ;
+	lv2:index 0 ;
+	lv2:symbol "input_0_0" ;
+	lv2:name "input 0" ;
+	lv2:default -60 ;
+	lv2:minimum -60 ;
+	lv2:maximum 0 ;
+    ] , [
+	a lv2:OutputPort ;
+	a lv2:ControlPort ;
+	lv2:index 1 ;
+	lv2:symbol "input_1_1" ;
+	lv2:name "input 1" ;
+	lv2:default -60 ;
+	lv2:minimum -60 ;
+	lv2:maximum 0 ;
+    ] , [
+	a lv2:OutputPort ;
+	a lv2:ControlPort ;
+	lv2:index 2 ;
+	lv2:symbol "output_0_2" ;
+	lv2:name "output 0" ;
+	lv2:default -60 ;
+	lv2:minimum -60 ;
+	lv2:maximum 0 ;
+    ] , [
+	a lv2:OutputPort ;
+	a lv2:ControlPort ;
+	lv2:index 3 ;
+	lv2:symbol "output_1_3" ;
+	lv2:name "output 1" ;
+	lv2:default -60 ;
+	lv2:minimum -60 ;
+	lv2:maximum 0 ;
+    ] , [
+	a lv2:InputPort ;
+	a lv2:ControlPort ;
+	lv2:index 4 ;
+	lv2:symbol "dry_wet_4" ;
+	lv2:name "dry-wet" ;
+        lv2:portProperty epp:hasStrictBounds ;
+        epp:rangeSteps 100 ;
+	lv2:default 1 ;
+	lv2:minimum 0 ;
+	lv2:maximum 1 ;
+    ] , [
+	a lv2:InputPort ;
+	a lv2:ControlPort ;
+	lv2:index 5 ;
+	lv2:symbol "gain_5" ;
+	lv2:name "gain" ;
+        lv2:portProperty epp:hasStrictBounds ;
+        epp:rangeSteps 100 ;
+	lv2:default 1 ;
+	lv2:minimum 0 ;
+	lv2:maximum 1 ;
+	units:unit [
+            a            units:Unit ;
+            units:name   "dB" ;
+            units:symbol "dB" ;
+            units:render "%f dB"
+	] ;
+    ] , [
+	a lv2:InputPort ;
+	a lv2:ControlPort ;
+	lv2:index 6 ;
+	lv2:symbol "frequency_6" ;
+	lv2:name "frequency" ;
+        lv2:portProperty epp:hasStrictBounds ;
+        epp:rangeSteps 10000 ;
+	lv2:default 0 ;
+	lv2:minimum 0 ;
+	lv2:maximum 10000 ;
+	lv2:portProperty lv2:integer ;
+	units:unit [
+            a            units:Unit ;
+            units:name   "Hz" ;
+            units:symbol "Hz" ;
+            units:render "%f Hz"
+	] ;
+    ] , [
+	a lv2:InputPort ;
+	a lv2:ControlPort ;
+	lv2:index 7 ;
+	lv2:symbol "resonance_duration_7" ;
+	lv2:name "resonance duration" ;
+        lv2:portProperty epp:hasStrictBounds ;
+        epp:rangeSteps 100 ;
+	lv2:default 0 ;
+	lv2:minimum 0 ;
+	lv2:maximum 10 ;
+    ] , [
+	a lv2:InputPort ;
+	a lv2:AudioPort ;
+	lv2:index 8 ;
+	lv2:symbol "in0" ;
+	lv2:name "in0" ;
+    ] , [
+	a lv2:InputPort ;
+	a lv2:AudioPort ;
+	lv2:index 9 ;
+	lv2:symbol "in1" ;
+	lv2:name "in1" ;
+    ] , [
+	a lv2:OutputPort ;
+	a lv2:AudioPort ;
+	lv2:index 10 ;
+	lv2:symbol "out0" ;
+	lv2:name "out0" ;
+    ] , [
+	a lv2:OutputPort ;
+	a lv2:AudioPort ;
+	lv2:index 11 ;
+	lv2:symbol "out1" ;
+	lv2:name "out1" ;
+    ]
+.
