@@ -1,0 +1,26 @@
+# Copyright (C) 2024, Johannes Merten
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lv2:  <http://lv2plug.in/ns/lv2core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://faustlv2.bitbucket.io/cptstereodelay>
+    a lv2:Plugin ;
+    lv2:binary <cptstereodelay.so> ;
+    rdfs:seeAlso <cptstereodelay.ttl> .
+
+<https://savannah.nongnu.org/projects/cpt-plugins/> a lv2:FilterPlugin .
