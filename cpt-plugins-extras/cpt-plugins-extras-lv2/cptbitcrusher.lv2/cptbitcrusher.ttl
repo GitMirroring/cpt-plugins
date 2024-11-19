@@ -32,7 +32,7 @@
        lv2:optionalFeature lv2:hardRTCapable ;
        doap:maintainer [ foaf:name "Johannes Merten" ] ;
        rdfs:comment "bitcrusher filter" ;
-       doap:revision "0.11" ;
+       doap:revision "0.12" ;
        doap:license "GPL 3.0 or later" ;
     lv2:port [
 	a lv2:OutputPort ;
@@ -85,103 +85,36 @@
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
 	lv2:index 5 ;
-	lv2:symbol "room_5" ;
-	lv2:name "room" ;
+	lv2:symbol "bit_resolution_5" ;
+	lv2:name "bit resolution" ;
         lv2:portProperty epp:hasStrictBounds ;
-        epp:rangeSteps 100 ;
-	lv2:default 0 ;
-	lv2:minimum 0 ;
-	lv2:maximum 100 ;
-    ] , [
-	a lv2:InputPort ;
-	a lv2:ControlPort ;
-	lv2:index 6 ;
-	lv2:symbol "bits_6" ;
-	lv2:name "bits" ;
-        lv2:portProperty epp:hasStrictBounds ;
-        epp:rangeSteps 23 ;
+        epp:rangeSteps 29 ;
 	lv2:default 8 ;
 	lv2:minimum 1 ;
-	lv2:maximum 24 ;
+	lv2:maximum 30 ;
 	lv2:portProperty lv2:integer ;
-    ] , [
-	a lv2:InputPort ;
-	a lv2:ControlPort ;
-	lv2:index 7 ;
-	lv2:symbol "shift_7" ;
-	lv2:name "shift" ;
-        lv2:portProperty epp:hasStrictBounds ;
-        epp:rangeSteps 100 ;
-	lv2:default 0 ;
-	lv2:minimum -50 ;
-	lv2:maximum 50 ;
-	lv2:portProperty lv2:integer ;
-    ] , [
-	a lv2:InputPort ;
-	a lv2:ControlPort ;
-	lv2:index 8 ;
-	lv2:symbol "limiter_ceiling_8" ;
-	lv2:name "limiter ceiling" ;
-        lv2:portProperty epp:hasStrictBounds ;
-        epp:rangeSteps 100 ;
-	lv2:default 1 ;
-	lv2:minimum 0 ;
-	lv2:maximum 10 ;
-    ] , [
-	a lv2:InputPort ;
-	a lv2:ControlPort ;
-	lv2:index 9 ;
-	lv2:symbol "limiter_attack_9" ;
-	lv2:name "limiter attack" ;
-        lv2:portProperty epp:hasStrictBounds ;
-        epp:rangeSteps 100 ;
-	lv2:default 1 ;
-	lv2:minimum 0 ;
-	lv2:maximum 10 ;
-    ] , [
-	a lv2:InputPort ;
-	a lv2:ControlPort ;
-	lv2:index 10 ;
-	lv2:symbol "limiter_hold_10" ;
-	lv2:name "limiter hold" ;
-        lv2:portProperty epp:hasStrictBounds ;
-        epp:rangeSteps 100 ;
-	lv2:default 1 ;
-	lv2:minimum 0 ;
-	lv2:maximum 10 ;
-    ] , [
-	a lv2:InputPort ;
-	a lv2:ControlPort ;
-	lv2:index 11 ;
-	lv2:symbol "limiter_release_11" ;
-	lv2:name "limiter release" ;
-        lv2:portProperty epp:hasStrictBounds ;
-        epp:rangeSteps 100 ;
-	lv2:default 1 ;
-	lv2:minimum 0 ;
-	lv2:maximum 10 ;
     ] , [
 	a lv2:InputPort ;
 	a lv2:AudioPort ;
-	lv2:index 12 ;
+	lv2:index 6 ;
 	lv2:symbol "in0" ;
 	lv2:name "in0" ;
     ] , [
 	a lv2:InputPort ;
 	a lv2:AudioPort ;
-	lv2:index 13 ;
+	lv2:index 7 ;
 	lv2:symbol "in1" ;
 	lv2:name "in1" ;
     ] , [
 	a lv2:OutputPort ;
 	a lv2:AudioPort ;
-	lv2:index 14 ;
+	lv2:index 8 ;
 	lv2:symbol "out0" ;
 	lv2:name "out0" ;
     ] , [
 	a lv2:OutputPort ;
 	a lv2:AudioPort ;
-	lv2:index 15 ;
+	lv2:index 9 ;
 	lv2:symbol "out1" ;
 	lv2:name "out1" ;
     ]
