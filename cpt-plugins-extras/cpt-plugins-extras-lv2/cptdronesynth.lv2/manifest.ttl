@@ -24,4 +24,3 @@
     rdfs:seeAlso <cptdronesynth.ttl> .
 
 <https://savannah.nongnu.org/projects/cpt-plugins/> a lv2:FilterPlugin .
-
