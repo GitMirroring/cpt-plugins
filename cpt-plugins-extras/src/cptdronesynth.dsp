@@ -34,11 +34,11 @@ no = library("noises.lib");
 fi = library("effect.lib");
 
 constant = environment {
-	     decorrelationfactor = 1;
-	     tf = 10;
+	     feedbackhighpassfactor = 0.9;
 	   };
+
 gate = button("[-1]gate");
-gain=hslider("[00]gain",1,0,1,0.01):si.smoo;
+gain=hslider("[00]gain",1,0,1,0.01);
 
 oscGroup(x) = hgroup("[02]OSCs",x);
 s = oscGroup(hslider("[0]vco 1[lv2:integer] Off,Sawtooth, Square,  Sparse-Noise, Noise",0,0,4,2));
@@ -46,35 +46,34 @@ t = oscGroup(hslider("[1]vco 2[lv2:integer] Off,  Sawtooth, Square,  Sparse-Nois
 l = oscGroup( hslider("[2]vco 3[lv2:integer] Off, Sawtooth, Square, Triangle, Noise",0,0,4,2));
 
 balanceGroup(x) = hgroup("[03]Balance",x);
-vcoabal = balanceGroup (hslider("[0][lv2:integer]vco 1 balance",0,-63,63,1) : si.smoo);
-vcobbal = balanceGroup (hslider("[1][lv2:integer]vco 2 balance",0,-63,63,1) : si.smoo);
-vcocbal = balanceGroup (hslider("[2][lv2:integer]vco 3 balance",0,-63,63,1) : si.smoo);
+vcoabal = balanceGroup (hslider("[0][lv2:integer]vco 1 balance",0,-63,63,1));
+vcobbal = balanceGroup (hslider("[1][lv2:integer]vco 2 balance",0,-63,63,1));
+vcocbal = balanceGroup (hslider("[2][lv2:integer]vco 3 balance",0,-63,63,1));
 
 mixGroup(x) = hgroup("[04]Mix",x);
-vcomix = mixGroup (hslider("[0][lv2:integer]vco mix",50,0,100,1)/100 : si.smoo);
-attrel = mixGroup (hslider("[1][lv2:integer]vco attack/release",1,0,127,1) : si.smoo);
+vcomix = mixGroup (hslider("[0][lv2:integer]vco mix",50,0,100,1)/100);
+attrel = mixGroup (hslider("[1][lv2:integer]vco attack/release",1,0,127,1));
 moddepth    = mixGroup (hslider("[2]vco 3 modulation index",0,0,1000,0.1));
 
 mixctFreq(x) = hgroup("[05]Cutoff freq",x);
-vcoactfreq = mixctFreq (hslider("[0][unit:Hz][lv2:integer]vco 1 lowpass/highpass", 0, -9000, 9000, 1) : si.smoo);
-vcobctfreq = mixctFreq (hslider("[1][unit:Hz][lv2:integer]vco 2 lowpass/highpass", 0, -9000, 9000, 1) : si.smoo);
-vcocctfreq = mixctFreq (hslider("[2][unit:Hz][lv2:integer]vco 3 lowpass/highpass", 0, -9000, 9000, 1) : si.smoo);
+vcoactfreq = mixctFreq (hslider("[0][unit:Hz][lv2:integer]vco 1 lowpass/highpass", 0, -9000, 9000, 1));
+vcobctfreq = mixctFreq (hslider("[1][unit:Hz][lv2:integer]vco 2 lowpass/highpass", 0, -9000, 9000, 1));
+vcocctfreq = mixctFreq (hslider("[2][unit:Hz][lv2:integer]vco 3 lowpass/highpass", 0, -9000, 9000, 1));
 
 noteGroup(x) = hgroup("[06]Note",x);
-freq  =  noteGroup (hslider("[0][lv2:integer]key",60,0,127,1)) : si.smoothq(glissandosec,1): ba.midikey2hz;
+freq  =  noteGroup (hslider("[0][lv2:integer]key",60,0,127,1)) :  si.smooth(ba.tau2pole(glissandosec) ) : ba.midikey2hz;
 glissandosec = noteGroup (hslider("[1][lv2:integer]glissando",0,0,60,0.1));
 pitch = noteGroup (hslider("[2][unit:Hz][lv2:integer]vco pitch",0,-63,+63,1));
 
 vcocGroup(x) = hgroup("[07]vco 3",x);
-bpm= vcocGroup (hslider("[0][lv2:integer]vco 3 bpm",60,0,127,1));
+bpm= vcocGroup (hslider("[0][lv2:integer]vco 3/feedback bpm",60,0,127,1));
 vcocshiftslider = vcocGroup (hslider("[2][lv2:integer]vco 3 shift",0,-63,63,1));
 
 
 effectsGroup(x) = hgroup("[08]Effects",x);
-flanger =  effectsGroup (hslider("[1]flanger", 0, 0, 1, 0.01) : si.smoo);
-//flangerphase =  effectsGroup (hslider("[1][lv2:integer]phase", 1, 1, 1000, 1)/1000);
-feedback = effectsGroup (hslider("[2][lv2:integer]feedback",0,0,100,1)/100/0.95 : si.smoo);
-shift = effectsGroup (hslider("[3][lv2:integer]feedback shift",0,-24,24,1));
+flanger =  effectsGroup (hslider("[1]flanger", 0, 0, 1, 0.01));
+feedback = effectsGroup (hslider("[2][lv2:integer]feedback",0,0,100,1)/99);
+feedbackshift = effectsGroup (hslider("[3][lv2:integer]feedback shift",0,-24,24,1));
 
 //all vco's     
 //vco1-4 for vco 1/2
@@ -116,9 +115,9 @@ vcoc = vcoexec(vco5,l,1) : vcocshift
        :>/(4)<:attach(_,abs : ba.linear2db : hbargraph("[11]vco 3 out",-60,0));
 
 //pulse sound for vco 3
-pulse = en.arfe(atrt, atrt, (1-finallevel),time)
+pulse = en.arfe(atrt, atrt, (1-finallevel),time) 
 with {
-    finallevel= vcocGroup (hslider("[1]vco 3 level",1,0.1,1,0.01) : si.smoo);
+    finallevel= vcocGroup (hslider("[1]vco 3 level",1,0.1,1,0.01));
     atrt = ba.samp2sec(ma.SR)*60/bpm;
     time =  ba.pulsen(ma.SR*60/bpm,(ma.SR*60/bpm)*2);
 };
@@ -127,19 +126,26 @@ with {
 flangereffect = (_<: flanger * (_<:@(ma.SR*envelopephase)*(en.ar(atrt,atrt,pulse)),(_) :>_), (_*dry):>_)
 with {
   phase = 0.011;
-  shift = freq/10000;
-  dry = (1-flanger);
-  atrt =  ba.samp2sec(ma.SR)*phase;
-  pulse = ba.pulsen(phase*ma.SR,2*phase*ma.SR);
+  shift = freq / 10000;
+  dry = (1 - flanger);
+  atrt =  ba.samp2sec(ma.SR) * phase;
+  pulse = ba.pulsen(phase * ma.SR,2 * phase * ma.SR);
   envelopephase = en.ar(shift,shift,pulse);
 };
 
 //feedback
-decorrelation = ho.fxDecorrelation(0,(bpm+(shift*-1))/60*ma.SR,freq,constant.decorrelationfactor,feedback,constant.tf);
+feedbackeffect = +~@(delay) * feedback : feedbackhighpass 
+with {
+  delay = (bpm + feedbackshift,1:max)  / 60 * ma.SR;
+  feedbackhighpass = _ <: (fi.highpass(1,freq)) , (_) :> _
+  with {
+    freq = 10000 * constant.feedbackhighpassfactor;
+  };
+};
 
 //balance calculation
-balanceleft(vcobal) = ((vcobal/63)*(-1))+1:(sqrt);
-balanceright(vcobal) = ((vcobal/63))+1:(sqrt);
+balanceleft(vcobal) = ((vcobal/63) * (-1)) + 1 : (sqrt);
+balanceright(vcobal) = ((vcobal / 63)) + 1 : (sqrt);
 
 vcoaballeft = balanceleft(vcoabal);
 vcoabalright = balanceright(vcoabal);
@@ -170,7 +176,7 @@ process =
 	    //flanger left channel
 	    :flangereffect
 	     //feedback left channel
-	    : decorrelation
+	    : feedbackeffect
 	     //bar left channel
 	     <:attach(_,abs : ba.linear2db : hbargraph("[12]total out left",-60,0))/2,
 	
@@ -186,10 +192,9 @@ process =
 	    :lowpass(vcobctfreq) :highpass(vcobctfreq))
 
 	      //flanger right channel
-	     :flangereffect
-	  
+	     :flangereffect	  
 	       //feedback right channel
-	     : decorrelation
+	     : feedbackeffect
 	       //bar right channel
 	       <:attach(_,abs : ba.linear2db : hbargraph("[13]total out right",-60,0))/2
 );
