@@ -21,7 +21,8 @@ BUILD DEPENDENCIES
 To build the plugins from cpt-plugins you need to have the following packages 
 installed:
 
-    faust >=2.74.6
+    faust >=2.37.3
+
 
 For building the LV2 plugins:
 
@@ -38,6 +39,7 @@ For using the plugins, a LV2 host is needed.
 THE PLUGINS
 ===========
 
+cptchannnelspectrumanalyzer (analyzer)
 cptdelay (delay filter)
 cptflanger (flanger filter)
 cpthighpass (highpass filter)
@@ -45,6 +47,7 @@ cptlowpass (lowpass filter)
 cptoverdrive (overdrive filter)
 cptresonance (resonance filter)
 cptreverb (reverb filter)
+cptspectrumanalyzer (analyzer)
 cptstereocompressor (stereo compressor filter)
 cptstereolimiter (stereo limiter filter)
 
