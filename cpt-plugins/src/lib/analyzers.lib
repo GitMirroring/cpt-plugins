@@ -1,0 +1,63 @@
+/* 
+    Copyright (C) 2024, Johannes Merten <coldemail@posteo.net>
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+    */
+
+//link the librarys
+ba = library("basics.lib");
+an = library("analyzers.lib");
+
+constant = environment {
+	     humanftop = 1100; //human frequency top
+	     graphmin = -60; //min value for graph
+	     graphmax = 0; //max value for graph
+	   };
+	   
+
+//multi channel spectrum analyzer
+multispectrumanalyzer(nchannels,N,ftop,peakrelease,groupn) = par(i,nchannels,_) <:
+	   ((par(i,nchannels,_)),
+	    ((par(i,nchannels,_) ))) <:
+	   (par(i,nchannels*2,_),
+	    par(i,nchannels*2,_)):par(i,nchannels*2,_),
+	   (par(i,nchannels*2,_):>
+	    (_ / 2 : an.mth_octave_analyzer6e(N/2,ftoporhumanftop,N): par(i,N,bargraphoutput3(_,i)) :>_))
+	    :(par(i,nchannels*2-1,(_)),attach(_,_)):> ninputs
+with {
+
+  //ftop
+  ftoporhumanftop = vgroup("[%groupn]analyzer",hgroup("[1]",select2((checkbox("[1]human_an") == 1), ftop, constant.humanftop)));
+
+  //input for each channel
+  ninputs = par(i,nchannels,_);
+
+  bargraphoutput3(x,i) = vgroup("[%groupn]analyzer",
+  _ <:_,_: hgroup("[1]",select2(peakholdcheckbox,_,peakhold(peakrelease)) ) :
+  ba.linear2db : hgroup("[0]bands",vbargraph("[%bandorder]band %bandn",constant.graphmin,constant.graphmax))) with {
+
+   //a checkbox for preak hold
+  peakholdcheckbox = checkbox("[0]peak hold");
+
+  //peak hold
+  peakhold(p)  = an.amp_follower(p);
+
+  //order of bargraphs for bands
+  bandorder = N -i+9;
+
+  //number of band to display
+  bandn = bandorder-9;
+};
+
+};

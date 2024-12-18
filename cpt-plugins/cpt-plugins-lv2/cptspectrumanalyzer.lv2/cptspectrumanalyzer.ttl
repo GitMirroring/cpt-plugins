@@ -32,24 +32,13 @@
        lv2:optionalFeature lv2:hardRTCapable ;
        doap:maintainer [ foaf:name "Johannes Merten" ] ;
        rdfs:comment "spectrum analyzer" ;
-       doap:revision "0.10" ;
+       doap:revision "0.11" ;
        doap:license "GPL 3.0 or later" ;
     lv2:port [
-	a lv2:InputPort ;
-	a lv2:ControlPort ;
-	lv2:index 0 ;
-	lv2:symbol "peak_hold_0" ;
-	lv2:name "peak hold" ;
-        lv2:portProperty epp:hasStrictBounds ;
-        lv2:portProperty lv2:toggled ;
-	lv2:default 0.00000 ;
-	lv2:minimum 0.00000 ;
-	lv2:maximum 1.00000 ;
-    ] , [
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
-	lv2:index 1 ;
-	lv2:symbol "band_1_1" ;
+	lv2:index 0 ;
+	lv2:symbol "band_1_0" ;
 	lv2:name "band 1" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
@@ -57,8 +46,8 @@
     ] , [
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
-	lv2:index 2 ;
-	lv2:symbol "band_2_2" ;
+	lv2:index 1 ;
+	lv2:symbol "band_2_1" ;
 	lv2:name "band 2" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
@@ -66,8 +55,8 @@
     ] , [
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
-	lv2:index 3 ;
-	lv2:symbol "band_3_3" ;
+	lv2:index 2 ;
+	lv2:symbol "band_3_2" ;
 	lv2:name "band 3" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
@@ -75,8 +64,8 @@
     ] , [
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
-	lv2:index 4 ;
-	lv2:symbol "band_4_4" ;
+	lv2:index 3 ;
+	lv2:symbol "band_4_3" ;
 	lv2:name "band 4" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
@@ -84,8 +73,8 @@
     ] , [
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
-	lv2:index 5 ;
-	lv2:symbol "band_5_5" ;
+	lv2:index 4 ;
+	lv2:symbol "band_5_4" ;
 	lv2:name "band 5" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
@@ -93,8 +82,8 @@
     ] , [
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
-	lv2:index 6 ;
-	lv2:symbol "band_6_6" ;
+	lv2:index 5 ;
+	lv2:symbol "band_6_5" ;
 	lv2:name "band 6" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
@@ -102,8 +91,8 @@
     ] , [
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
-	lv2:index 7 ;
-	lv2:symbol "band_7_7" ;
+	lv2:index 6 ;
+	lv2:symbol "band_7_6" ;
 	lv2:name "band 7" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
@@ -111,8 +100,8 @@
     ] , [
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
-	lv2:index 8 ;
-	lv2:symbol "band_8_8" ;
+	lv2:index 7 ;
+	lv2:symbol "band_8_7" ;
 	lv2:name "band 8" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
@@ -120,8 +109,8 @@
     ] , [
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
-	lv2:index 9 ;
-	lv2:symbol "band_9_9" ;
+	lv2:index 8 ;
+	lv2:symbol "band_9_8" ;
 	lv2:name "band 9" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
@@ -129,8 +118,8 @@
     ] , [
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
-	lv2:index 10 ;
-	lv2:symbol "band_10_10" ;
+	lv2:index 9 ;
+	lv2:symbol "band_10_9" ;
 	lv2:name "band 10" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
@@ -138,8 +127,8 @@
     ] , [
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
-	lv2:index 11 ;
-	lv2:symbol "band_11_11" ;
+	lv2:index 10 ;
+	lv2:symbol "band_11_10" ;
 	lv2:name "band 11" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
@@ -147,34 +136,92 @@
     ] , [
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
-	lv2:index 12 ;
-	lv2:symbol "band_12_12" ;
+	lv2:index 11 ;
+	lv2:symbol "band_12_11" ;
 	lv2:name "band 12" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
 	lv2:maximum 0 ;
     ] , [
+	a lv2:OutputPort ;
+	a lv2:ControlPort ;
+	lv2:index 12 ;
+	lv2:symbol "band_13_12" ;
+	lv2:name "band 13" ;
+	lv2:default -60 ;
+	lv2:minimum -60 ;
+	lv2:maximum 0 ;
+    ] , [
+	a lv2:OutputPort ;
+	a lv2:ControlPort ;
+	lv2:index 13 ;
+	lv2:symbol "band_14_13" ;
+	lv2:name "band 14" ;
+	lv2:default -60 ;
+	lv2:minimum -60 ;
+	lv2:maximum 0 ;
+    ] , [
+	a lv2:OutputPort ;
+	a lv2:ControlPort ;
+	lv2:index 14 ;
+	lv2:symbol "band_15_14" ;
+	lv2:name "band 15" ;
+	lv2:default -60 ;
+	lv2:minimum -60 ;
+	lv2:maximum 0 ;
+    ] , [
+	a lv2:OutputPort ;
+	a lv2:ControlPort ;
+	lv2:index 15 ;
+	lv2:symbol "band_16_15" ;
+	lv2:name "band 16" ;
+	lv2:default -60 ;
+	lv2:minimum -60 ;
+	lv2:maximum 0 ;
+    ] , [
+	a lv2:InputPort ;
+	a lv2:ControlPort ;
+	lv2:index 16 ;
+	lv2:symbol "peak_hold_16" ;
+	lv2:name "peak hold" ;
+        lv2:portProperty epp:hasStrictBounds ;
+        lv2:portProperty lv2:toggled ;
+	lv2:default 0.00000 ;
+	lv2:minimum 0.00000 ;
+	lv2:maximum 1.00000 ;
+    ] , [
+	a lv2:InputPort ;
+	a lv2:ControlPort ;
+	lv2:index 17 ;
+	lv2:symbol "human_an_17" ;
+	lv2:name "human_an" ;
+        lv2:portProperty epp:hasStrictBounds ;
+        lv2:portProperty lv2:toggled ;
+	lv2:default 0.00000 ;
+	lv2:minimum 0.00000 ;
+	lv2:maximum 1.00000 ;
+    ] , [
 	a lv2:InputPort ;
 	a lv2:AudioPort ;
-	lv2:index 13 ;
+	lv2:index 18 ;
 	lv2:symbol "in0" ;
 	lv2:name "in0" ;
     ] , [
 	a lv2:InputPort ;
 	a lv2:AudioPort ;
-	lv2:index 14 ;
+	lv2:index 19 ;
 	lv2:symbol "in1" ;
 	lv2:name "in1" ;
     ] , [
 	a lv2:OutputPort ;
 	a lv2:AudioPort ;
-	lv2:index 15 ;
+	lv2:index 20 ;
 	lv2:symbol "out0" ;
 	lv2:name "out0" ;
     ] , [
 	a lv2:OutputPort ;
 	a lv2:AudioPort ;
-	lv2:index 16 ;
+	lv2:index 21 ;
 	lv2:symbol "out1" ;
 	lv2:name "out1" ;
     ]
