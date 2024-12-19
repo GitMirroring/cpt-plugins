@@ -34,7 +34,7 @@ constant = environment {
 	     ftop = 20000; //frequency top
 	     humanftop = 1100; //human frequency top
 	     N = 16; //number of bands
-	     Q  = 3; //Q factor
+	     Q  = 1; //Q factor
 	     peakrelease = 1; // peak release in seconds
 	   };
 
