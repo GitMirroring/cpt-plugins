@@ -19,7 +19,7 @@ declare name "cptstereocompressor";
 declare description "compressor filter";
 declare author "Johannes Merten";
 declare copyright "Johannes Merten (coldemail@posteo.net)";
-declare version "0.12";
+declare version "0.13";
 declare license "GPL 3.0 or later";
 
 //link the librarys
@@ -39,19 +39,19 @@ compressor = co.compressor_stereo(rat,thresh,att,rel): par(i, constant.nchannels
 with {
 
   // a slider for ratio of the compressor
-  rat = hslider("[5]ratio",1,1,20,0.1);
+  rat = hslider("[4]ratio",1,1,20,0.1);
 
   // a slider for threshold of the compressor
-  thresh = hslider("[5]threshold",0,-60,0,0.1) : si.smoo;
+  thresh = hslider("[3]threshold",0,-60,0,0.1) : si.smoo;
 
-  // a slider for attack of the compressor
-  att = hslider("[5]attack",1,0,1,0.01) : si.smoo;
+  // a slider for attack of the compressor in seconds
+  att = hslider("[1]attack",0,0,1,0.01) : si.smoo;
 
-  // a slider for release of the compressor
-  rel = hslider("[7]release",1,0,1,0.01) : si.smoo;
+  // a slider for release of the compressor in seconds
+  rel = hslider("[2]release",0,0,1,0.01) : si.smoo;
 
   // a slider for make-up gain, used after the compressor is applied
-  makeupgain = hslider("[8]make-up gain",1,0,30,0.1) : si.smoo;
+  makeupgain = hslider("[5]make-up gain",1,0,30,0.1) : si.smoo;
 };
 
 // the process, that is going to be executed; contains the functions that are described before
