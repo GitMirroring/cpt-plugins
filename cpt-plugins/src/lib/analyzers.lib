@@ -34,14 +34,11 @@ multispectrumanalyzer(nchannels,N,ftop,peakrelease,groupn) = par(i,nchannels,_) 
 	    par(i,nchannels*2,_)):par(i,nchannels*2,_),
 	   (par(i,nchannels*2,_):>
 	    (_ / 2 : an.mth_octave_analyzer6e(N/2,ftoporhumanftop,N): par(i,N,bargraphoutput3(_,i)) :>_))
-	    :(par(i,nchannels*2-1,(_)),attach(_,_)):> ninputs
+	    :(par(i,nchannels*2-1,(_)),attach(_,_/2)):>  par(i,nchannels,_/2)
 with {
 
   //ftop
   ftoporhumanftop = vgroup("[%groupn]analyzer",hgroup("[1]",select2((checkbox("[1]human_an") == 1), ftop, constant.humanftop)));
-
-  //input for each channel
-  ninputs = par(i,nchannels,_);
 
   bargraphoutput3(x,i) = vgroup("[%groupn]analyzer",
   _ <:_,_: hgroup("[1]",select2(peakholdcheckbox,_,peakhold(peakrelease)) ) :
