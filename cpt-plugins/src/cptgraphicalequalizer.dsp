@@ -19,7 +19,7 @@ declare name "cptgraphicalequalizer";
 declare description "graphical equalizer";
 declare author "Johannes Merten";
 declare copyright "Johannes Merten (coldemail@posteo.net)";
-declare version "0.10";
+declare version "0.11";
 declare license "GPL 3.0 or later";
 
 //link the librarys
@@ -34,7 +34,6 @@ constant = environment {
 	     ftop = 20000; //frequency top
 	     humanftop = 1100; //human frequency top
 	     N = 16; //number of bands
-	     Q  = 1; //Q factor
 	     peakrelease = 1; // peak release in seconds
 	   };
 
@@ -42,16 +41,16 @@ constant = environment {
 lowpassctFreq = vgroup("[0]equalizer",20000 - hslider("[4][lv2:integer]low", 0, 0, 20000, 1) +1);
 
 //lowpass filter
-lowpass = fi.lowpass(1,lowpassctFreq);
+lowpass = _ <: select2(lowpassctFreq <= 20000,_,fi.lowpass(1,lowpassctFreq)) :> _;
 
 //a slider for high
 highpassctFreq = vgroup("[0]equalizer",hslider("[3][lv2:integer]high", 0 , 0, 20000, 1) +1);
 
 //highpass filter
-highpass = fi.highpass(1, highpassctFreq);
+highpass = _ <: select2(highpassctFreq >= 2,_,fi.highpass(1, highpassctFreq)) :> _;
 
 //a slider fot master gain
-gain = vgroup("[0]equalizer",hslider("[2] master gain", 1,0,30,0.01));
+gain = vgroup("[0]equalizer",hslider("[2] master gain", 1,0,30,0.001));
 
 //a button to enable the equalizer
 enablecheckbox = vgroup("[0]equalizer",hgroup("[0]",checkbox("[0]enable")));
@@ -73,19 +72,26 @@ equalizer(N) = seq(i,N,oneBand(i)) with {
     //band number to display
     
     bandn = j+1; // just so that band numbers don't start at 0
-
     
     //a slider for the level to boost or cut in dB
-    level = vgroup("[0]equalizer", hgroup("[5]bands",vslider("[%bandorder]band %bandn[unit:db]",0,-90,24,0.01))) ;
+    level = vgroup("[0]equalizer", hgroup("[5]bands",vslider("[%bandorder]bandx %bandn[unit:db]",0,-90,24,0.01))) ;
 
     //peak frequency
-    freq = select2(j == 0,((ftoporhumanftop/(constant.N-1))*j), 1);
+    freq = select2(j == 0,((ftoporhumanftop/(constant.N-1))*j),(ftoporhumanftop/16)/4);
 
     //bandwidth of peak in Hz
-    bandwidth = freq/constant.Q;
+    bandwidth = freq*3/Q with {
+
+      Q = j+1;
     };
 };
 
+};
+
+
 // the process, that is going to be executed; contains the functions that are described before
 // constant.nchannels in parallel
-process = par(i,constant.nchannels,_<:(_*(enablecheckbox == 0)), enablecheckbox * ( equalizer(constant.N) : lowpass : highpass * gain ):>_) <: cptanalyzers.multispectrumanalyzer(constant.nchannels,constant.N,constant.ftop,constant.peakrelease,5);
+process = par(i,constant.nchannels, _ <: (_*(enablecheckbox == 0)), enablecheckbox * ( equalizer(constant.N) :
+										       lowpass : highpass * gain  ) :> _
+	     ) <:
+	  cptanalyzers.multispectrumanalyzer(constant.nchannels,constant.N,constant.ftop,constant.peakrelease,5);
