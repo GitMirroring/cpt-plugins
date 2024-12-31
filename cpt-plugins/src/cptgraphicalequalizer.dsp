@@ -74,7 +74,7 @@ equalizer(N) = seq(i,N,oneBand(i)) with {
     bandn = j+1; // just so that band numbers don't start at 0
     
     //a slider for the level to boost or cut in dB
-    level = vgroup("[0]equalizer", hgroup("[5]bands",vslider("[%bandorder]bandx %bandn[unit:db]",0,-90,24,0.01))) ;
+    level = vgroup("[0]equalizer", hgroup("[5]bands",vslider("[%bandorder]band %bandn[unit:db]",0,-90,24,0.01))) ;
 
     //peak frequency
     freq = select2(j == 0,((ftoporhumanftop/(constant.N-1))*j),(ftoporhumanftop/16)/4);
