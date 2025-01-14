@@ -1,4 +1,4 @@
-# Copyright (C) 2024, Johannes Merten
+# Copyright (C) 2024, 2025, Johannes Merten
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -32,13 +32,35 @@
        lv2:optionalFeature lv2:hardRTCapable ;
        doap:maintainer [ foaf:name "Johannes Merten" ] ;
        rdfs:comment "graphical equalizer" ;
-       doap:revision "0.11" ;
+       doap:revision "0.12" ;
        doap:license "GPL 3.0 or later" ;
     lv2:port [
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
 	lv2:index 0 ;
-	lv2:symbol "enable_0" ;
+	lv2:symbol "dry_wet_0" ;
+	lv2:name "dry-wet" ;
+        lv2:portProperty epp:hasStrictBounds ;
+        epp:rangeSteps 100 ;
+	lv2:default 1 ;
+	lv2:minimum 0 ;
+	lv2:maximum 1 ;
+    ] , [
+	a lv2:InputPort ;
+	a lv2:ControlPort ;
+	lv2:index 1 ;
+	lv2:symbol "effect_balance_1" ;
+	lv2:name "effect balance" ;
+        lv2:portProperty epp:hasStrictBounds ;
+        epp:rangeSteps 200 ;
+	lv2:default 0 ;
+	lv2:minimum -1 ;
+	lv2:maximum 1 ;
+    ] , [
+	a lv2:InputPort ;
+	a lv2:ControlPort ;
+	lv2:index 2 ;
+	lv2:symbol "enable_2" ;
 	lv2:name "enable" ;
         lv2:portProperty epp:hasStrictBounds ;
         lv2:portProperty lv2:toggled ;
@@ -48,8 +70,8 @@
     ] , [
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
-	lv2:index 1 ;
-	lv2:symbol "human_eq_1" ;
+	lv2:index 3 ;
+	lv2:symbol "human_eq_3" ;
 	lv2:name "human_eq" ;
         lv2:portProperty epp:hasStrictBounds ;
         lv2:portProperty lv2:toggled ;
@@ -59,8 +81,8 @@
     ] , [
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
-	lv2:index 2 ;
-	lv2:symbol "master_gain_2" ;
+	lv2:index 4 ;
+	lv2:symbol "master_gain_4" ;
 	lv2:name "master gain" ;
         lv2:portProperty epp:hasStrictBounds ;
         epp:rangeSteps 29999 ;
@@ -70,8 +92,8 @@
     ] , [
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
-	lv2:index 3 ;
-	lv2:symbol "high_3" ;
+	lv2:index 5 ;
+	lv2:symbol "high_5" ;
 	lv2:name "high" ;
         lv2:portProperty epp:hasStrictBounds ;
         epp:rangeSteps 20000 ;
@@ -82,8 +104,8 @@
     ] , [
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
-	lv2:index 4 ;
-	lv2:symbol "low_4" ;
+	lv2:index 6 ;
+	lv2:symbol "low_6" ;
 	lv2:name "low" ;
         lv2:portProperty epp:hasStrictBounds ;
         epp:rangeSteps 20000 ;
@@ -94,43 +116,9 @@
     ] , [
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
-	lv2:index 5 ;
-	lv2:symbol "band_1_5" ;
-	lv2:name "band 1" ;
-        lv2:portProperty epp:hasStrictBounds ;
-        epp:rangeSteps 11400 ;
-	lv2:default 0 ;
-	lv2:minimum -90 ;
-	lv2:maximum 24 ;
-	units:unit [
-            a            units:Unit ;
-            units:name   "db" ;
-            units:symbol "db" ;
-            units:render "%f db"
-	] ;
-    ] , [
-	a lv2:InputPort ;
-	a lv2:ControlPort ;
-	lv2:index 6 ;
-	lv2:symbol "band_2_6" ;
-	lv2:name "band 2" ;
-        lv2:portProperty epp:hasStrictBounds ;
-        epp:rangeSteps 11400 ;
-	lv2:default 0 ;
-	lv2:minimum -90 ;
-	lv2:maximum 24 ;
-	units:unit [
-            a            units:Unit ;
-            units:name   "db" ;
-            units:symbol "db" ;
-            units:render "%f db"
-	] ;
-    ] , [
-	a lv2:InputPort ;
-	a lv2:ControlPort ;
 	lv2:index 7 ;
-	lv2:symbol "band_3_7" ;
-	lv2:name "band 3" ;
+	lv2:symbol "band_1_7" ;
+	lv2:name "band 1" ;
         lv2:portProperty epp:hasStrictBounds ;
         epp:rangeSteps 11400 ;
 	lv2:default 0 ;
@@ -146,8 +134,8 @@
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
 	lv2:index 8 ;
-	lv2:symbol "band_4_8" ;
-	lv2:name "band 4" ;
+	lv2:symbol "band_2_8" ;
+	lv2:name "band 2" ;
         lv2:portProperty epp:hasStrictBounds ;
         epp:rangeSteps 11400 ;
 	lv2:default 0 ;
@@ -163,8 +151,8 @@
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
 	lv2:index 9 ;
-	lv2:symbol "band_5_9" ;
-	lv2:name "band 5" ;
+	lv2:symbol "band_3_9" ;
+	lv2:name "band 3" ;
         lv2:portProperty epp:hasStrictBounds ;
         epp:rangeSteps 11400 ;
 	lv2:default 0 ;
@@ -180,8 +168,8 @@
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
 	lv2:index 10 ;
-	lv2:symbol "band_6_10" ;
-	lv2:name "band 6" ;
+	lv2:symbol "band_4_10" ;
+	lv2:name "band 4" ;
         lv2:portProperty epp:hasStrictBounds ;
         epp:rangeSteps 11400 ;
 	lv2:default 0 ;
@@ -197,8 +185,8 @@
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
 	lv2:index 11 ;
-	lv2:symbol "band_7_11" ;
-	lv2:name "band 7" ;
+	lv2:symbol "band_5_11" ;
+	lv2:name "band 5" ;
         lv2:portProperty epp:hasStrictBounds ;
         epp:rangeSteps 11400 ;
 	lv2:default 0 ;
@@ -214,8 +202,8 @@
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
 	lv2:index 12 ;
-	lv2:symbol "band_8_12" ;
-	lv2:name "band 8" ;
+	lv2:symbol "band_6_12" ;
+	lv2:name "band 6" ;
         lv2:portProperty epp:hasStrictBounds ;
         epp:rangeSteps 11400 ;
 	lv2:default 0 ;
@@ -231,8 +219,8 @@
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
 	lv2:index 13 ;
-	lv2:symbol "band_9_13" ;
-	lv2:name "band 9" ;
+	lv2:symbol "band_7_13" ;
+	lv2:name "band 7" ;
         lv2:portProperty epp:hasStrictBounds ;
         epp:rangeSteps 11400 ;
 	lv2:default 0 ;
@@ -248,8 +236,8 @@
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
 	lv2:index 14 ;
-	lv2:symbol "band_10_14" ;
-	lv2:name "band 10" ;
+	lv2:symbol "band_8_14" ;
+	lv2:name "band 8" ;
         lv2:portProperty epp:hasStrictBounds ;
         epp:rangeSteps 11400 ;
 	lv2:default 0 ;
@@ -265,8 +253,8 @@
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
 	lv2:index 15 ;
-	lv2:symbol "band_11_15" ;
-	lv2:name "band 11" ;
+	lv2:symbol "band_9_15" ;
+	lv2:name "band 9" ;
         lv2:portProperty epp:hasStrictBounds ;
         epp:rangeSteps 11400 ;
 	lv2:default 0 ;
@@ -282,8 +270,8 @@
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
 	lv2:index 16 ;
-	lv2:symbol "band_12_16" ;
-	lv2:name "band 12" ;
+	lv2:symbol "band_10_16" ;
+	lv2:name "band 10" ;
         lv2:portProperty epp:hasStrictBounds ;
         epp:rangeSteps 11400 ;
 	lv2:default 0 ;
@@ -299,8 +287,8 @@
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
 	lv2:index 17 ;
-	lv2:symbol "band_13_17" ;
-	lv2:name "band 13" ;
+	lv2:symbol "band_11_17" ;
+	lv2:name "band 11" ;
         lv2:portProperty epp:hasStrictBounds ;
         epp:rangeSteps 11400 ;
 	lv2:default 0 ;
@@ -316,8 +304,8 @@
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
 	lv2:index 18 ;
-	lv2:symbol "band_14_18" ;
-	lv2:name "band 14" ;
+	lv2:symbol "band_12_18" ;
+	lv2:name "band 12" ;
         lv2:portProperty epp:hasStrictBounds ;
         epp:rangeSteps 11400 ;
 	lv2:default 0 ;
@@ -333,8 +321,8 @@
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
 	lv2:index 19 ;
-	lv2:symbol "band_15_19" ;
-	lv2:name "band 15" ;
+	lv2:symbol "band_13_19" ;
+	lv2:name "band 13" ;
         lv2:portProperty epp:hasStrictBounds ;
         epp:rangeSteps 11400 ;
 	lv2:default 0 ;
@@ -350,7 +338,41 @@
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
 	lv2:index 20 ;
-	lv2:symbol "band_16_20" ;
+	lv2:symbol "band_14_20" ;
+	lv2:name "band 14" ;
+        lv2:portProperty epp:hasStrictBounds ;
+        epp:rangeSteps 11400 ;
+	lv2:default 0 ;
+	lv2:minimum -90 ;
+	lv2:maximum 24 ;
+	units:unit [
+            a            units:Unit ;
+            units:name   "db" ;
+            units:symbol "db" ;
+            units:render "%f db"
+	] ;
+    ] , [
+	a lv2:InputPort ;
+	a lv2:ControlPort ;
+	lv2:index 21 ;
+	lv2:symbol "band_15_21" ;
+	lv2:name "band 15" ;
+        lv2:portProperty epp:hasStrictBounds ;
+        epp:rangeSteps 11400 ;
+	lv2:default 0 ;
+	lv2:minimum -90 ;
+	lv2:maximum 24 ;
+	units:unit [
+            a            units:Unit ;
+            units:name   "db" ;
+            units:symbol "db" ;
+            units:render "%f db"
+	] ;
+    ] , [
+	a lv2:InputPort ;
+	a lv2:ControlPort ;
+	lv2:index 22 ;
+	lv2:symbol "band_16_22" ;
 	lv2:name "band 16" ;
         lv2:portProperty epp:hasStrictBounds ;
         epp:rangeSteps 11400 ;
@@ -366,8 +388,8 @@
     ] , [
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
-	lv2:index 21 ;
-	lv2:symbol "band_1_21" ;
+	lv2:index 23 ;
+	lv2:symbol "band_1_23" ;
 	lv2:name "band 1" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
@@ -375,8 +397,8 @@
     ] , [
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
-	lv2:index 22 ;
-	lv2:symbol "band_2_22" ;
+	lv2:index 24 ;
+	lv2:symbol "band_2_24" ;
 	lv2:name "band 2" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
@@ -384,8 +406,8 @@
     ] , [
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
-	lv2:index 23 ;
-	lv2:symbol "band_3_23" ;
+	lv2:index 25 ;
+	lv2:symbol "band_3_25" ;
 	lv2:name "band 3" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
@@ -393,8 +415,8 @@
     ] , [
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
-	lv2:index 24 ;
-	lv2:symbol "band_4_24" ;
+	lv2:index 26 ;
+	lv2:symbol "band_4_26" ;
 	lv2:name "band 4" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
@@ -402,8 +424,8 @@
     ] , [
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
-	lv2:index 25 ;
-	lv2:symbol "band_5_25" ;
+	lv2:index 27 ;
+	lv2:symbol "band_5_27" ;
 	lv2:name "band 5" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
@@ -411,8 +433,8 @@
     ] , [
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
-	lv2:index 26 ;
-	lv2:symbol "band_6_26" ;
+	lv2:index 28 ;
+	lv2:symbol "band_6_28" ;
 	lv2:name "band 6" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
@@ -420,8 +442,8 @@
     ] , [
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
-	lv2:index 27 ;
-	lv2:symbol "band_7_27" ;
+	lv2:index 29 ;
+	lv2:symbol "band_7_29" ;
 	lv2:name "band 7" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
@@ -429,8 +451,8 @@
     ] , [
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
-	lv2:index 28 ;
-	lv2:symbol "band_8_28" ;
+	lv2:index 30 ;
+	lv2:symbol "band_8_30" ;
 	lv2:name "band 8" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
@@ -438,8 +460,8 @@
     ] , [
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
-	lv2:index 29 ;
-	lv2:symbol "band_9_29" ;
+	lv2:index 31 ;
+	lv2:symbol "band_9_31" ;
 	lv2:name "band 9" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
@@ -447,8 +469,8 @@
     ] , [
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
-	lv2:index 30 ;
-	lv2:symbol "band_10_30" ;
+	lv2:index 32 ;
+	lv2:symbol "band_10_32" ;
 	lv2:name "band 10" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
@@ -456,8 +478,8 @@
     ] , [
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
-	lv2:index 31 ;
-	lv2:symbol "band_11_31" ;
+	lv2:index 33 ;
+	lv2:symbol "band_11_33" ;
 	lv2:name "band 11" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
@@ -465,8 +487,8 @@
     ] , [
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
-	lv2:index 32 ;
-	lv2:symbol "band_12_32" ;
+	lv2:index 34 ;
+	lv2:symbol "band_12_34" ;
 	lv2:name "band 12" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
@@ -474,8 +496,8 @@
     ] , [
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
-	lv2:index 33 ;
-	lv2:symbol "band_13_33" ;
+	lv2:index 35 ;
+	lv2:symbol "band_13_35" ;
 	lv2:name "band 13" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
@@ -483,8 +505,8 @@
     ] , [
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
-	lv2:index 34 ;
-	lv2:symbol "band_14_34" ;
+	lv2:index 36 ;
+	lv2:symbol "band_14_36" ;
 	lv2:name "band 14" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
@@ -492,8 +514,8 @@
     ] , [
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
-	lv2:index 35 ;
-	lv2:symbol "band_15_35" ;
+	lv2:index 37 ;
+	lv2:symbol "band_15_37" ;
 	lv2:name "band 15" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
@@ -501,8 +523,8 @@
     ] , [
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
-	lv2:index 36 ;
-	lv2:symbol "band_16_36" ;
+	lv2:index 38 ;
+	lv2:symbol "band_16_38" ;
 	lv2:name "band 16" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
@@ -510,8 +532,8 @@
     ] , [
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
-	lv2:index 37 ;
-	lv2:symbol "peak_hold_37" ;
+	lv2:index 39 ;
+	lv2:symbol "peak_hold_39" ;
 	lv2:name "peak hold" ;
         lv2:portProperty epp:hasStrictBounds ;
         lv2:portProperty lv2:toggled ;
@@ -521,8 +543,8 @@
     ] , [
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
-	lv2:index 38 ;
-	lv2:symbol "human_an_38" ;
+	lv2:index 40 ;
+	lv2:symbol "human_an_40" ;
 	lv2:name "human_an" ;
         lv2:portProperty epp:hasStrictBounds ;
         lv2:portProperty lv2:toggled ;
@@ -532,25 +554,25 @@
     ] , [
 	a lv2:InputPort ;
 	a lv2:AudioPort ;
-	lv2:index 39 ;
+	lv2:index 41 ;
 	lv2:symbol "in0" ;
 	lv2:name "in0" ;
     ] , [
 	a lv2:InputPort ;
 	a lv2:AudioPort ;
-	lv2:index 40 ;
+	lv2:index 42 ;
 	lv2:symbol "in1" ;
 	lv2:name "in1" ;
     ] , [
 	a lv2:OutputPort ;
 	a lv2:AudioPort ;
-	lv2:index 41 ;
+	lv2:index 43 ;
 	lv2:symbol "out0" ;
 	lv2:name "out0" ;
     ] , [
 	a lv2:OutputPort ;
 	a lv2:AudioPort ;
-	lv2:index 42 ;
+	lv2:index 44 ;
 	lv2:symbol "out1" ;
 	lv2:name "out1" ;
     ]

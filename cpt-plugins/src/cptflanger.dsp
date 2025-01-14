@@ -1,5 +1,5 @@
 /* 
-    Copyright (C) 2024, Johannes Merten <coldemail@posteo.net>
+    Copyright (C) 2024, 2025, Johannes Merten <coldemail@posteo.net>
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -19,7 +19,7 @@ declare name "cptflanger";
 declare description "flanger filter";
 declare author "Johannes Merten";
 declare copyright "Johannes Merten (coldemail@posteo.net)";
-declare version "0.10";
+declare version "0.11";
 declare license "GPL 3.0 or later";
 
 //link the librarys
@@ -48,6 +48,9 @@ with {
 // the process, that is going to be executed; contains the functions that are described before
 // constant.nchannels in parallel
 process = par( i, constant.nchannels,cptbasics.bargraphinput(i) :
-				     cptbasics.drywetmono(flanger) :
+
+				     //cptbasics.Ndrywetmonofx(i, flanger ) : //for N number of channels
+				     
+				     cptbasics.stereodrywetmonofx(i, flanger) ://for 2 channels only; enables effect balance slider
 	                             cptbasics.bargraphoutput(i));
 

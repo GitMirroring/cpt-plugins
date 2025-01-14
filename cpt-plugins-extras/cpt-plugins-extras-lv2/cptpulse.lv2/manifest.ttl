@@ -1,4 +1,4 @@
-# Copyright (C) 2024, Johannes Merten
+# Copyright (C) 2024, 2025, Johannes Merten
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -22,6 +22,5 @@
     a lv2:Plugin ;
     lv2:binary <cptpulse.so> ;
     rdfs:seeAlso <cptpulse.ttl> .
-    
-<https://savannah.nongnu.org/projects/cpt-plugins/> a lv2:FilterPlugin .
 
+<https://savannah.nongnu.org/projects/cpt-plugins/> a lv2:FilterPlugin .

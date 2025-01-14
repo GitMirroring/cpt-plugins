@@ -1,5 +1,5 @@
 /* 
-    Copyright (C) 2024, Johannes Merten <coldemail@posteo.net>
+    Copyright (C) 2024, 2025, Johannes Merten <coldemail@posteo.net>
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -19,32 +19,60 @@
 si = library("signals.lib");
 ba = library("basics.lib");
 
-// a function for dry/wetness of a function (fx) in mono
-drywetmono(fx) = _ <:  * (dry),
+// a slider for dry and wet for a mono function with N channels
+// a function for dry/wetness slider(s) of a mono function with  x channels
+Ndrywetmonofx(channeln,fx) = _ <:  * (dry),
+			   (fx * wet) :>_
+with {
+
+  // a slider for adjusting dry and wet of processing whole effect
+  wet = hslider("[1]channel %channeln dry-wet", 1, 0, 1, 0.01) : si.smoo;
+
+  //calculate dry
+  dry = (1-wet);
+};
+
+//dry-wet slider for stereo only
+// a function for dry and wet slider of a mono function (fx) with stereo in/out
+// calls the effect balance slider
+stereodrywetmonofx(channeln,fx) = _ <:  * (dry),
 	        (fx * wet) :>_
 with {
 
   // a slider for adjusting dry and wet of processing whole effect
-  wet = hslider("[0]dry-wet", 1, 0, 1, 0.01) : si.smoo;
+  wet = hslider("[-4]dry-wet", 1, 0, 1, 0.01) : si.smoo * effectstereobalance(channeln);
 
   //calculate dry
   dry = (1-wet);
 };
 
-// a function for dry/wetness of a function (fx) in stereo
-drywetstereo(fx) = _,_ <: *(dry), *(dry) ,
-		 (fx : *(wet), *(wet)) :> _,_
+// a function for dry wet slider of a stereo function (fx) with stereo in/out
+// calls the effect balance slider
+stereodrywetstereofx(fx) = _,_ <: *(dry(0)), *(dry(1)) ,
+		 (fx : (*(wet(0)), *(wet(1)) )) :> _,_
 with {
   // a slider for adjusting dry and wet of processing whole effect
-  wet = hslider("[0]dry-wet", 1, 0, 1, 0.01) : si.smoo;
+  wet(i) = hslider("[-4]dry-wet", 1, 0, 1, 0.01) : si.smoo * effectstereobalance(i);
 
   //calculate dry
-  dry = (1-wet);
+  dry(i) = (1-wet(i));
+
 };
 
+//functions and slider for effect balance (for stereo only)
+//left channel
+effectstereobalance(0) = select2(balanceslider >= 0 ,1 , 1- balanceslider);
+  
+//right channel
+effectstereobalance(1) = select2(balanceslider <= 0, 1, (1 + balanceslider));
+
+//a slider for balance
+balanceslider = hslider("[-5]effect balance",0,-1,1,0.01);
+
+
+//input and output bargraphs
 //input bargraph, i = number of channel 
-bargraphinput(i) = _ <: attach(_,abs : ba.linear2db : hbargraph("[-1]input %i",-60,0));
+bargraphinput(i) = _ <: attach(_,abs : ba.linear2db : hbargraph("[-2]input %i",-60,0));
 
 //output bargraph, i = number of channel
-bargraphoutput(i) = _ <: attach(_,abs : ba.linear2db : hbargraph("[-2]output %i",-60,0));
-
+bargraphoutput(i) = _ <: attach(_,abs : ba.linear2db : hbargraph("[-3]output %i",-60,0));

@@ -1,5 +1,5 @@
 /* 
-    Copyright (C) 2024, 2025 Johannes Merten <coldemail@posteo.net>
+    Copyright (C) 2024, 2025, Johannes Merten <coldemail@posteo.net>
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -19,7 +19,7 @@ declare name "cptoverdrive";
 declare description "overdrive filter";
 declare author "Johannes Merten";
 declare copyright "Johannes Merten (coldemail@posteo.net)";
-declare version "0.12";
+declare version "0.13";
 declare license "GPL 3.0 or later";
 
 //link the librarys
@@ -43,9 +43,18 @@ with {
   // a slider for the drive
   drive = hslider("[2]drive[lv2:integer]",20,1,100,1) : si.smoo;
 };
+
      
 // the process, that is going to be executed; contains the functions that are described before
 // constant.nchannels in parallel
 process = par(i, constant.nchannels, cptbasics.bargraphinput(i) :
-				     cptbasics.drywetmono (overdrive * gain) :
+				     
+				     //cptbasics.Ndrywetmonofx(i, (overdrive * gain)) : //for N number of channels
+				     
+				     cptbasics.stereodrywetmonofx(i,overdrive * gain) : //for 2 channels only; enables effect balance slider
+				     
+
 				     cptbasics.bargraphoutput(i) );
+
+
+

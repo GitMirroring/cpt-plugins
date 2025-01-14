@@ -1,4 +1,4 @@
-# Copyright (C) 2024, Johannes Merten
+# Copyright (C) 2024, 2025, Johannes Merten
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -32,7 +32,7 @@
        lv2:optionalFeature lv2:hardRTCapable ;
        doap:maintainer [ foaf:name "Johannes Merten" ] ;
        rdfs:comment "delay filter" ;
-       doap:revision "0.11" ;
+       doap:revision "0.12" ;
        doap:license "GPL 3.0 or later" ;
     lv2:port [
 	a lv2:OutputPort ;
@@ -85,7 +85,18 @@
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
 	lv2:index 5 ;
-	lv2:symbol "gain_5" ;
+	lv2:symbol "effect_balance_5" ;
+	lv2:name "effect balance" ;
+        lv2:portProperty epp:hasStrictBounds ;
+        epp:rangeSteps 200 ;
+	lv2:default 0 ;
+	lv2:minimum -1 ;
+	lv2:maximum 1 ;
+    ] , [
+	a lv2:InputPort ;
+	a lv2:ControlPort ;
+	lv2:index 6 ;
+	lv2:symbol "gain_6" ;
 	lv2:name "gain" ;
         lv2:portProperty epp:hasStrictBounds ;
         epp:rangeSteps 100 ;
@@ -95,8 +106,8 @@
     ] , [
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
-	lv2:index 6 ;
-	lv2:symbol "feedback_6" ;
+	lv2:index 7 ;
+	lv2:symbol "feedback_7" ;
 	lv2:name "feedback" ;
         lv2:portProperty epp:hasStrictBounds ;
         epp:rangeSteps 100 ;
@@ -106,8 +117,8 @@
     ] , [
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
-	lv2:index 7 ;
-	lv2:symbol "delay_bpm_7" ;
+	lv2:index 8 ;
+	lv2:symbol "delay_bpm_8" ;
 	lv2:name "delay bpm" ;
         lv2:portProperty epp:hasStrictBounds ;
         epp:rangeSteps 299 ;
@@ -118,25 +129,25 @@
     ] , [
 	a lv2:InputPort ;
 	a lv2:AudioPort ;
-	lv2:index 8 ;
+	lv2:index 9 ;
 	lv2:symbol "in0" ;
 	lv2:name "in0" ;
     ] , [
 	a lv2:InputPort ;
 	a lv2:AudioPort ;
-	lv2:index 9 ;
+	lv2:index 10 ;
 	lv2:symbol "in1" ;
 	lv2:name "in1" ;
     ] , [
 	a lv2:OutputPort ;
 	a lv2:AudioPort ;
-	lv2:index 10 ;
+	lv2:index 11 ;
 	lv2:symbol "out0" ;
 	lv2:name "out0" ;
     ] , [
 	a lv2:OutputPort ;
 	a lv2:AudioPort ;
-	lv2:index 11 ;
+	lv2:index 12 ;
 	lv2:symbol "out1" ;
 	lv2:name "out1" ;
     ]

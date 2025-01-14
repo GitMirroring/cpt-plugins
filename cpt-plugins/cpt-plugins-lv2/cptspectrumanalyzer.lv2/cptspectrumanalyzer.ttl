@@ -1,4 +1,4 @@
-# Copyright (C) 2024, Johannes Merten
+# Copyright (C) 2024, 2025, Johannes Merten
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -32,7 +32,7 @@
        lv2:optionalFeature lv2:hardRTCapable ;
        doap:maintainer [ foaf:name "Johannes Merten" ] ;
        rdfs:comment "spectrum analyzer" ;
-       doap:revision "0.11" ;
+       doap:revision "0.12" ;
        doap:license "GPL 3.0 or later" ;
     lv2:port [
 	a lv2:OutputPort ;

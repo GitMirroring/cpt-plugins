@@ -1,5 +1,5 @@
 /* 
-    Copyright (C) 2024, Johannes Merten <coldemail@posteo.net>
+    Copyright (C) 2024, 2025, Johannes Merten <coldemail@posteo.net>
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -19,7 +19,7 @@ declare name "cptstereolowhighpass";
 declare description "stereo lowpass highpass filter";
 declare author "Johannes Merten";
 declare copyright "Johannes Merten (coldemail@posteo.net)";
-declare version "0.11";
+declare version "0.12";
 declare license "GPL 3.0 or later";
 
 //link the librarys
@@ -36,25 +36,23 @@ constant = environment {
 reversechannels = checkbox ("[1]reverse channels");
 
 //a function for the lowpass filter and the gain of the channel
-lowpass = fi.lowpass(1, lowpassctFreq) * gain
+lowpass = fi.lowpass(1, lowpassctFreq)
 with {
   lowpassctFreq = hslider("[2][unit:Hz][lv2:integer]lowpass cutoff frequency", 500, 50, 10000, 1) : si.smoo;
-  gain = hslider("[3]gain left", 1, 0, 1, 0.01) : si.smoo;
 };
 
 //a function for the highpass filter and the gain of the channel
-highpass = fi.highpass(1, highpassctFreq) * gain
+highpass = fi.highpass(1, highpassctFreq)
 with {
   highpassctFreq = hslider("[4][unit:Hz][lv2:integer]highpass cutoff frequency", 9000, 50, 10000, 1) : si.smoo;
-  gain = hslider("[5]gain right", 1, 0, 1, 0.01) : si.smoo;
 };
 
 // the process, that is going to be executed
 process = (cptbasics.bargraphinput(0) : 
-	   cptbasics.drywetmono(lowpass * (reversechannels==0) + (highpass * (reversechannels==1))) :
+	   cptbasics.stereodrywetmonofx(0, lowpass * (reversechannels==0) + (highpass * (reversechannels==1))) :
 	   cptbasics.bargraphoutput(0)),
 	  (cptbasics.bargraphinput(1) :
-	   cptbasics.drywetmono (highpass * (reversechannels==0) + (lowpass * (reversechannels==1))) : 
+	   cptbasics.stereodrywetmonofx (1, highpass * (reversechannels==0) + (lowpass * (reversechannels==1))) : 
 	   cptbasics.bargraphoutput(1));
 
 			   
