@@ -19,20 +19,17 @@ declare name "cptreverb";
 declare description "reverb filter";
 declare author "Johannes Merten";
 declare copyright "Johannes Merten (coldemail@posteo.net)";
-declare version "0.13";
+declare version "0.14";
 declare license "GPL 3.0 or later";
 
 //link the librarys
 si = library("signals.lib");
 re = library("reverbs.lib");
-co = library("compressors.lib");
 cptbasics = library("lib/basics.lib");
 
 // constanta used in this program
 constant = environment {
 	     nchannels = 2;// number of channels; 1 for mono, 2 for stereo
-			 fb1 = 1;// coefficient of the lowpass comb filters
-			 fb2 = 1;// coefficient of the allpass comb filters
 	   };
 
 // a function for the reverb
@@ -41,7 +38,7 @@ with {
   fb1 = hslider("[1]lowpass comb",1,0,1,0.01) : si.smoo;
   fb2 = hslider("[2]allpass comb",1,0,1,0.01) : si.smoo;
   damp = hslider("[3]lowpass comp damp",1,0,1,0.01) : si.smoo;
-  spread = hslider("[4]spatial spread",0,0,1000,1);
+  spread = hslider("[4][lv2: integer]spatial spread",0,0,1000,1);
 };
 
 // the process, that is going to be executed; contains the functions that are described before
@@ -50,5 +47,5 @@ process = par(i,  constant.nchannels, cptbasics.bargraphinput(i) :
 
 				      //cptbasics.Ndrywetmonofx(i, reverb) : //for N number of channels
 				      
-				      cptbasics.stereodrywetmonofx(i,reverb) ://for 2 channels only; enables effect balance slider
+				      cptbasics.stereodrywetmonofx(i, cptbasics.outputlimiter(5,0.1, 0.11, reverb) ) ://for 2 channels only; enables effect balance slider
 				      cptbasics.bargraphoutput(i));

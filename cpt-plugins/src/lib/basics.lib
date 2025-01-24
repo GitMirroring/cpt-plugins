@@ -18,6 +18,8 @@
 //link the librarys
 si = library("signals.lib");
 ba = library("basics.lib");
+en = library("envelopes.lib");
+an = library("analyzers.lib");
 
 // a slider for dry and wet for a mono function with N channels
 // a function for dry/wetness slider(s) of a mono function with  x channels
@@ -76,3 +78,14 @@ bargraphinput(i) = _ <: attach(_,abs : ba.linear2db : hbargraph("[-2]input %i",-
 
 //output bargraph, i = number of channel
 bargraphoutput(i) = _ <: attach(_,abs : ba.linear2db : hbargraph("[-3]output %i",-60,0));
+
+
+//output limiter and slider
+//adds a release to a amplitude limit
+//norder = number of order for the slider
+//x = the function that will be bybassed if output of x is below amplitude limit
+outputlimiter(norder, lookahead, seconds, x) = select2(x : an.abs_envelope_rect(lookahead)  < limit ,x , en.ar(0,seconds,1) ) with {
+
+  //a slider for the amplitude limit
+  limit = hslider("[%norder][lv2: integer]output limiter",1,0,100,1) /10000;
+};
