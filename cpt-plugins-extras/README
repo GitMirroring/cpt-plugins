@@ -40,6 +40,7 @@ THE PLUGINS
 
 cptbitchrusher (distortion filter)
 cptdronesynth (instrument)
+cptmelogold (instrument)
 cptpulse (amplification filter)
 cptstereo1176r4limiter (stereo limiter filter)
 cptstereodelay (stereo delay filter)
