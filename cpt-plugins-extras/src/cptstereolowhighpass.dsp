@@ -19,7 +19,7 @@ declare name "cptstereolowhighpass";
 declare description "stereo lowpass highpass filter";
 declare author "Johannes Merten";
 declare copyright "Johannes Merten (coldemail@posteo.net)";
-declare version "0.12";
+declare version "0.13";
 declare license "GPL 3.0 or later";
 
 //link the librarys
@@ -38,13 +38,13 @@ reversechannels = checkbox ("[1]reverse channels");
 //a function for the lowpass filter and the gain of the channel
 lowpass = fi.lowpass(1, lowpassctFreq)
 with {
-  lowpassctFreq = hslider("[2][unit:Hz][lv2:integer]lowpass cutoff frequency", 500, 50, 10000, 1) : si.smoo;
+  lowpassctFreq = hslider("[2][unit:Hz][lv2:integer]lowpass cutoff frequency", 20000, 1, 20000, 1) : si.smoo;
 };
 
 //a function for the highpass filter and the gain of the channel
 highpass = fi.highpass(1, highpassctFreq)
 with {
-  highpassctFreq = hslider("[4][unit:Hz][lv2:integer]highpass cutoff frequency", 9000, 50, 10000, 1) : si.smoo;
+  highpassctFreq = hslider("[4][unit:Hz][lv2:integer]highpass cutoff frequency", 1, 1, 20000, 1) : si.smoo;
 };
 
 // the process, that is going to be executed
