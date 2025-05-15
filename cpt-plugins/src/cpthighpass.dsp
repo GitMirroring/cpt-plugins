@@ -19,7 +19,7 @@ declare name "cpthighpass";
 declare description "highpass filter";
 declare author "Johannes Merten";
 declare copyright "Johannes Merten (coldemail@posteo.net)";
-declare version "0.12";
+declare version "0.13";
 declare license "GPL 3.0 or later";
 
 //link the librarys
@@ -34,7 +34,7 @@ constant = environment {
 	   };
 
 // a slider for the cutoff frequency
-ctFreq = hslider("[1][unit:Hz][lv2:integer]cutoff frequency", 500, 50, 10000, 1) : si.smoo;
+ctFreq = hslider("[1][unit:Hz][lv2:integer]cutoff frequency", 1, 1, 20000, 1) : si.smoo;
 
 // a slider for the peak
 p = hslider("[2]peak", 0, 0, 100, 0.1) : si.smoo;
