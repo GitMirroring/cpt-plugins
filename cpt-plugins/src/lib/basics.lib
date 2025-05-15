@@ -28,7 +28,7 @@ Ndrywetmonofx(channeln,fx) = _ <:  * (dry),
 with {
 
   // a slider for adjusting dry and wet of processing whole effect
-  wet = hslider("[1]channel %channeln dry-wet", 1, 0, 1, 0.01) : si.smoo;
+  wet = hslider("[1][lv2: integer]channel %channeln dry-wet", 100, 0, 100, 1) /100 : si.smoo;
 
   //calculate dry
   dry = (1-wet);
@@ -42,7 +42,7 @@ stereodrywetmonofx(channeln,fx) = _ <:  * (dry),
 with {
 
   // a slider for adjusting dry and wet of processing whole effect
-  wet = hslider("[-4]dry-wet", 1, 0, 1, 0.01) : si.smoo * effectstereobalance(channeln);
+  wet = hslider("[-4][lv2: integer]dry-wet", 100, 0, 100, 1) /100 : si.smoo * effectstereobalance(channeln);
 
   //calculate dry
   dry = (1-wet);
@@ -54,7 +54,7 @@ stereodrywetstereofx(fx) = _,_ <: *(dry(0)), *(dry(1)) ,
 		 (fx : (*(wet(0)), *(wet(1)) )) :> _,_
 with {
   // a slider for adjusting dry and wet of processing whole effect
-  wet(i) = hslider("[-4]dry-wet", 1, 0, 1, 0.01) : si.smoo * effectstereobalance(i);
+  wet(i) = hslider("[-4][lv2: integer]dry-wet", 100, 0, 100, 1) /100 : si.smoo * effectstereobalance(i);
 
   //calculate dry
   dry(i) = (1-wet(i));
@@ -69,7 +69,7 @@ effectstereobalance(0) = select2(balanceslider >= 0 ,1 , 1- balanceslider);
 effectstereobalance(1) = select2(balanceslider <= 0, 1, (1 + balanceslider));
 
 //a slider for balance
-balanceslider = hslider("[-5]effect balance",0,-1,1,0.01);
+balanceslider = hslider("[-5][lv2: integer]effect balance",0,-100,100,1) /100;
 
 
 //input and output bargraphs
