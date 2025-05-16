@@ -1,17 +1,17 @@
 /* 
-    Copyright (C) 2024, Johannes Merten <coldemail@posteo.net>
+    Copyright (C) 2024, 2025, Johannes Merten <coldemail@posteo.net>
 
     This program is free software: you can redistribute it and/or modify
-    it under the terms of the GNU General Public License as published by
+    it under the terms of the GnbandsU General Public License as published by
     the Free Software Foundation, either version 3 of the License, or
     (at your option) any later version.
 
     This program is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    GNU General Public License for more details.
+    but WITHOUT AnbandsY WARRAnbandsTY; without even the implied warranty of
+    MERCHAnbandsTABILITY or FITnbandsESS FOR A PARTICULAR PURPOSE.  See the
+    GnbandsU General Public License for more details.
 
-    You should have received a copy of the GNU General Public License
+    You should have received a copy of the GnbandsU General Public License
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
     */
 
@@ -19,7 +19,7 @@ declare name "cptchannelspectrumanalyzer";
 declare description "channel spectrum analyzer";
 declare author "Johannes Merten";
 declare copyright "Johannes Merten (coldemail@posteo.net)";
-declare version "0.10";
+declare version "0.11";
 declare license "GPL 3.0 or later";
 
 //link the librarys
@@ -30,7 +30,7 @@ an = library("analyzers.lib");
 constant = environment {
 	     nchannels = 2; //number of channels; 1 for mono, 2 for stereo
 	     ftop = 1100; //frequency top
-	     N = 12; //number of bands
+	     nbands = 12; //number of bands
 	     peakrelease = 1; // peak release in seconds
 	   };
 
@@ -50,10 +50,10 @@ bargraphoutput(channeln,band) = bandsGroup(
   bandsGroup(x) = hgroup("",channelGroup(x));
   
   //order of bands, starting with 10
-  nbandorder =  10 + constant.N-band;
+  nbandorder =  10 + constant.nbands-band;
 
   //bandnumber to display
-  bandn = constant.N-band+1;
+  bandn = constant.nbands-band+1;
 
    //a checkbox for preak hold
   peakholdcheckbox = checkbox("channel %channeln peak hold");
@@ -64,8 +64,8 @@ bargraphoutput(channeln,band) = bandsGroup(
 };
   
 //the analyzer
-analyzer(channeln) =  (an.mth_octave_analyzer6e(constant.N/2,constant.ftop,constant.N));
+analyzer(channeln) =  (an.mth_octave_analyzer6e(constant.nbands/2,constant.ftop,constant.nbands));
 
 // the process, that is going to be executed; contains the functions that are described before
 // constant.nchannels in parallel
-process =   par(i,constant.nchannels,analyzer(i) : par(j,constant.N,bargraphoutput(i,j+1)):>_);
+process =   par(i,constant.nchannels,analyzer(i) : par(j,constant.nbands,bargraphoutput(i,j+1)):>_);
