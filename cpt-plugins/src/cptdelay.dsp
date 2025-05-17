@@ -41,7 +41,6 @@ feedback = hslider("[2]feedback", 0.5,0,1,0.01) : si.smoo;
 
 //a slider for the delay
 M = 60 / hslider("[3][lv2: integer]delay bpm",120,1,300,1);// M in seconds
-//M = hslider("[5]delay left",1,1,10,0.5);
 
 //calculating the echo
 monoecho(d,f) = +~bounce(d,f) with {
