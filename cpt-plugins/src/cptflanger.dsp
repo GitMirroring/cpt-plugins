@@ -19,7 +19,7 @@ declare name "cptflanger";
 declare description "flanger filter";
 declare author "Johannes Merten";
 declare copyright "Johannes Merten (coldemail@posteo.net)";
-declare version "0.11";
+declare version "0.12";
 declare license "GPL 3.0 or later";
 
 //link the librarys
@@ -35,14 +35,26 @@ constant = environment {
 	   };
 
 // the function that decribes the flanger effect
-flanger = @(ma.SR*envelopephase)*(en.ar(atrt,atrt,pulse))
+flanger = (( @(ma.SR * delay1 * en.ar(delay1, delay1, pulse1)) * (delay1mix(mix))) +
+	   ( @(ma.SR * delay2 * en.ar(delay2, delay2, pulse2))) * (delay2mix(mix)))
+	  /2
+	  
 with {
-  phase = hslider("[1][lv2:integer]phase", 1, 1, 1000, 1)/1000;
-  shift = hslider("[2][lv2:integer]phase shift",1,1,1000,1)/1000;
 
-  atrt =  ba.samp2sec(ma.SR)*phase;
-  pulse = ba.pulsen(phase*ma.SR,2*phase*ma.SR);
-  envelopephase = en.ar(shift,shift,pulse);
+  delay1 = hslider("[1]delay 1", 0, 0, 0.1, 0.001);
+  delay2 = hslider("[2]delay 2",0,0,0.1,0.001);
+
+  pulse1 = select2(delay1 == 0,ba.pulsen(delay1*ma.SR+1,2*delay1*ma.SR+1),0);
+  pulse2 = select2(delay2 == 0,ba.pulsen(delay2*ma.SR+1,2*delay2*ma.SR+1),0);
+
+  //mixer
+  //a slider for the mixer
+  mix = hslider("[3][lv2:integer]mix",0,-100,100,1);
+
+  //mix calculation  
+  delay1mix(mix) = ((mix / 100) * (-1)) + 1 : (sqrt);
+  delay2mix(mix) = ((mix / 100)) + 1 : (sqrt);
+
 };
 
 // the process, that is going to be executed; contains the functions that are described before
