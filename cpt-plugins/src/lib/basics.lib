@@ -89,3 +89,16 @@ outputlimiter(norder, lookahead, seconds, x) = select2(x : an.abs_envelope_rect(
   //a slider for the amplitude limit
   limit = hslider("[%norder][lv2: integer]output limiter",1,0,100,1) /10000;
 };
+
+
+//mixer
+//mixes 2 channels together using a slider
+mix2chan(a,b,i) =  amixed+bmixed  with {
+
+  //mix calculation
+  amixed = a * (mixslider /100 *(-1) +1 : sqrt);
+  bmixed =  b* (mixslider /100 +1 : sqrt);
+
+  //a slider for the mixer
+  mixslider = hslider("[%i][lv2:integer]mix",0,-100,100,1);
+};
