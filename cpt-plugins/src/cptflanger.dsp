@@ -19,7 +19,7 @@ declare name "cptflanger";
 declare description "flanger filter";
 declare author "Johannes Merten";
 declare copyright "Johannes Merten (coldemail@posteo.net)";
-declare version "0.12";
+declare version "0.13";
 declare license "GPL 3.0 or later";
 
 //link the librarys
@@ -35,8 +35,8 @@ constant = environment {
 	   };
 
 // the function that decribes the flanger effect
-flanger = (( @(ma.SR * delay1 * en.ar(delay1, delay1, pulse1)) * (delay1mix(mix))) +
-	   ( @(ma.SR * delay2 * en.ar(delay2, delay2, pulse2))) * (delay2mix(mix)))
+flanger = (( @(ma.SR * delay1 * en.ar(delay1, delay1, pulse1)), 
+	   ( @(ma.SR * delay2 * en.ar(delay2, delay2, pulse2))))) :(cptbasics.mix2chan(_,_,3)) 
 	  /2
 	  
 with {
@@ -46,14 +46,6 @@ with {
 
   pulse1 = select2(delay1 == 0,ba.pulsen(delay1*ma.SR+1,2*delay1*ma.SR+1),0);
   pulse2 = select2(delay2 == 0,ba.pulsen(delay2*ma.SR+1,2*delay2*ma.SR+1),0);
-
-  //mixer
-  //a slider for the mixer
-  mix = hslider("[3][lv2:integer]mix",0,-100,100,1);
-
-  //mix calculation  
-  delay1mix(mix) = ((mix / 100) * (-1)) + 1 : (sqrt);
-  delay2mix(mix) = ((mix / 100)) + 1 : (sqrt);
 
 };
 
