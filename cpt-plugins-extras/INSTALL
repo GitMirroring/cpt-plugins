@@ -1,4 +1,4 @@
-    Copyright (C) 2024, Johannes Merten <coldemail@posteo.net>
+    Copyright (C) 2024, 2025, Johannes Merten <coldemail@posteo.net>
 
     Permission is granted to copy, distribute and/or modify this document
     under the terms of the GNU Free Documentation License, Version 1.3
@@ -55,7 +55,7 @@ Or if you want to install a pre-compiled plugin, change to the
 
 To install a LV2 plugin (*.lv2 directory), copy it to your LV2 path:
 
-  cp -R cpt-plugins-extras-lv2/PLUGINNAME.lv2 LV2-PATH/
+  cp -R PLUGINNAME.lv2/ LV2-PATH/
 
 EXAMPLES
 ========
