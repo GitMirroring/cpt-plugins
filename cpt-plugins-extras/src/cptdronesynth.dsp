@@ -19,7 +19,7 @@ declare name "cptdronesynth";
 declare description "drone synth";
 declare author "Johannes Merten";
 declare copyright "Johannes Merten (coldemail@posteo.net)";
-declare version "0.16";
+declare version "0.17";
 declare license "GPL 3.0 or later";
 
 
@@ -71,9 +71,8 @@ vcocshiftslider = vcocGroup (hslider("[2][lv2:integer]vco 3 shift",0,-63,63,1));
 
 
 effectsGroup(x) = hgroup("[08]Effects",x);
-flanger =  effectsGroup (hslider("[1]flanger", 0, 0, 1, 0.01));
-feedback = effectsGroup (hslider("[2][lv2:integer]feedback",0,0,100,1)/99);
-feedbackshift = effectsGroup (hslider("[3][lv2:integer]feedback shift",0,-24,24,1));
+feedback = effectsGroup (hslider("[1][lv2:integer]feedback",0,0,100,1)/99);
+feedbackshift = effectsGroup (hslider("[2][lv2:integer]feedback shift",0,-24,24,1));
 
 //all vco's     
 //vco1-4 for vco 1/2
@@ -122,17 +121,6 @@ with {
     time =  ba.pulsen(ma.SR*60/bpm,(ma.SR*60/bpm)*2);
 };
 
-//flanger
-flangereffect = (_<: flanger * (_<:@(ma.SR*envelopephase)*(en.ar(atrt,atrt,pulse)),(_) :>_), (_*dry):>_)
-with {
-  phase = 0.011;
-  shift = freq / 10000;
-  dry = (1 - flanger);
-  atrt =  ba.samp2sec(ma.SR) * phase;
-  pulse = ba.pulsen(phase * ma.SR,2 * phase * ma.SR);
-  envelopephase = en.ar(shift,shift,pulse);
-};
-
 //feedback
 feedbackeffect = +~@(delay) * feedback : feedbackhighpass 
 with {
@@ -173,10 +161,6 @@ process =
         +(vcob * vcomix/2  * gain  * vcobballeft
 	  :lowpass(vcobctfreq) :highpass(vcobctfreq))
 
-	    //flanger left channel
-	    :flangereffect
-	     //feedback left channel
-	    : feedbackeffect
 	     //bar left channel
 	     <:attach(_,abs : ba.linear2db : hbargraph("[12]total out left",-60,0))/2,
 	
@@ -191,9 +175,6 @@ process =
 	  +(vcob * vcomix/2  * gain  *vcobbalright
 	    :lowpass(vcobctfreq) :highpass(vcobctfreq))
 
-	      //flanger right channel
-	     :flangereffect	  
-	       //feedback right channel
 	     : feedbackeffect
 	       //bar right channel
 	       <:attach(_,abs : ba.linear2db : hbargraph("[13]total out right",-60,0))/2
