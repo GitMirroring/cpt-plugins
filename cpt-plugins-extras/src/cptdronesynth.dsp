@@ -19,7 +19,7 @@ declare name "cptdronesynth";
 declare description "drone synth";
 declare author "Johannes Merten";
 declare copyright "Johannes Merten (coldemail@posteo.net)";
-declare version "0.18";
+declare version "0.19";
 declare license "GPL 3.0 or later";
 
 
@@ -161,6 +161,9 @@ process =
         +(osb * osmix/2  * gain  * osbballeft
 	  :lowpass(osbctfreq) :highpass(osbctfreq))
 
+	    //feedback left channel
+	    : feedbackeffect
+
 	     //bar left channel
 	     <:attach(_,abs : ba.linear2db : hbargraph("[12]total out left",-60,0))/2,
 	
@@ -175,6 +178,7 @@ process =
 	  +(osb * osmix/2  * gain  *osbbalright
 	    :lowpass(osbctfreq) :highpass(osbctfreq))
 
+	     //feedback right channel
 	     : feedbackeffect
 	       //bar right channel
 	       <:attach(_,abs : ba.linear2db : hbargraph("[13]total out right",-60,0))/2
