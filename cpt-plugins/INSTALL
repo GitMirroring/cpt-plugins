@@ -16,12 +16,38 @@ For other dependencies that are needed for using these plugins, see README file
 BUILD
 =====
 
-To build a plugin from cpt-plugins, run the following commands. You can run 
-them as often as you want. If  generating a plugin more than once, the old 
-plugin will be completely overwritten.
+Build options
+=============
+The plugins are pre-compiled as LV2 plugins. As default the plugins are 
+compiled with stereo input/output. But it is possible to change that for 
+most of the plugins.
+
+Except plugins that are called cptstereo*, they can be compiled for use with 
+mono or other numbers of inputs and outputs. Keep in mind that the 
+number of inputs are always equal to the number of outputs.
+The number of inputs/outpus must be known at compile-time. To change it, edit 
+the corresponding source code (cpt*.dsp) in the "src" directory at the section, 
+that is called:
+
+"// constants used in this program"
+
+where it says:
+
+"nchannels = 2"
+
+This variable holds the number of channels.
+Change the number of this variable and build the plugin.
+
+There are often other constants, you can change easily in this way. To do so, 
+take a look at the cpt*.dsp files.
+
 
 Build a LV2 plugin from Faust *.dsp
 ===================================
+
+To build a plugin from cpt-plugins, run the following commands. You can run 
+them as often as you want. If  generating a plugin more than once, the old 
+plugin will be completely overwritten.
 
 To build a LV2 plugin from source (*.dsp), just type:
 
