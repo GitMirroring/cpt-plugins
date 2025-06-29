@@ -1,4 +1,4 @@
-# Copyright (C) 2024, Johannes Merten
+# Copyright (C) 2024, 2025, Johannes Merten
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -32,7 +32,7 @@
        lv2:optionalFeature lv2:hardRTCapable ;
        doap:maintainer [ foaf:name "Johannes Merten" ] ;
        rdfs:comment "drone synth" ;
-       doap:revision "0.15" ;
+       doap:revision "0.19" ;
        doap:license "GPL 3.0 or later" ;
     lv2:port [
 	a lv2:InputPort ;
@@ -49,20 +49,20 @@
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
 	lv2:index 1 ;
-	lv2:symbol "vco_1_Off_Sawtooth__Square___Sparse_Noise__Noise_1" ;
-	lv2:name "vco 1 Off,Sawtooth, Square,  Sparse-Noise, Noise" ;
+	lv2:symbol "os_3_feedback_bpm_1" ;
+	lv2:name "os 3/feedback bpm" ;
         lv2:portProperty epp:hasStrictBounds ;
-        epp:rangeSteps 2 ;
-	lv2:default 0 ;
+        epp:rangeSteps 127 ;
+	lv2:default 60 ;
 	lv2:minimum 0 ;
-	lv2:maximum 4 ;
+	lv2:maximum 127 ;
 	lv2:portProperty lv2:integer ;
     ] , [
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
 	lv2:index 2 ;
-	lv2:symbol "vco_2_Off___Sawtooth__Square___Sparse_Noise__Noise_2" ;
-	lv2:name "vco 2 Off,  Sawtooth, Square,  Sparse-Noise, Noise" ;
+	lv2:symbol "os_1_Off_Sawtooth__Square___Sparse_Noise__Noise_2" ;
+	lv2:name "os 1 Off,Sawtooth, Square,  Sparse-Noise, Noise" ;
         lv2:portProperty epp:hasStrictBounds ;
         epp:rangeSteps 2 ;
 	lv2:default 0 ;
@@ -73,8 +73,8 @@
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
 	lv2:index 3 ;
-	lv2:symbol "vco_3_Off__Sawtooth__Square__Triangle__Noise_3" ;
-	lv2:name "vco 3 Off, Sawtooth, Square, Triangle, Noise" ;
+	lv2:symbol "os_2_Off___Sawtooth__Square___Sparse_Noise__Noise_3" ;
+	lv2:name "os 2 Off,  Sawtooth, Square,  Sparse-Noise, Noise" ;
         lv2:portProperty epp:hasStrictBounds ;
         epp:rangeSteps 2 ;
 	lv2:default 0 ;
@@ -85,20 +85,19 @@
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
 	lv2:index 4 ;
-	lv2:symbol "vco_1_balance_4" ;
-	lv2:name "vco 1 balance" ;
+	lv2:symbol "os_3_level_4" ;
+	lv2:name "os 3 level" ;
         lv2:portProperty epp:hasStrictBounds ;
-        epp:rangeSteps 126 ;
-	lv2:default 0 ;
-	lv2:minimum -63 ;
-	lv2:maximum 63 ;
-	lv2:portProperty lv2:integer ;
+        epp:rangeSteps 90 ;
+	lv2:default 1 ;
+	lv2:minimum 0.1 ;
+	lv2:maximum 1 ;
     ] , [
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
 	lv2:index 5 ;
-	lv2:symbol "vco_2_balance_5" ;
-	lv2:name "vco 2 balance" ;
+	lv2:symbol "os_3_shift_5" ;
+	lv2:name "os 3 shift" ;
         lv2:portProperty epp:hasStrictBounds ;
         epp:rangeSteps 126 ;
 	lv2:default 0 ;
@@ -109,8 +108,20 @@
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
 	lv2:index 6 ;
-	lv2:symbol "vco_3_balance_6" ;
-	lv2:name "vco 3 balance" ;
+	lv2:symbol "os_3_Off__Sawtooth__Square__Triangle__Noise_6" ;
+	lv2:name "os 3 Off, Sawtooth, Square, Triangle, Noise" ;
+        lv2:portProperty epp:hasStrictBounds ;
+        epp:rangeSteps 2 ;
+	lv2:default 0 ;
+	lv2:minimum 0 ;
+	lv2:maximum 4 ;
+	lv2:portProperty lv2:integer ;
+    ] , [
+	a lv2:InputPort ;
+	a lv2:ControlPort ;
+	lv2:index 7 ;
+	lv2:symbol "os_1_balance_7" ;
+	lv2:name "os 1 balance" ;
         lv2:portProperty epp:hasStrictBounds ;
         epp:rangeSteps 126 ;
 	lv2:default 0 ;
@@ -120,9 +131,33 @@
     ] , [
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
-	lv2:index 7 ;
-	lv2:symbol "vco_mix_7" ;
-	lv2:name "vco mix" ;
+	lv2:index 8 ;
+	lv2:symbol "os_2_balance_8" ;
+	lv2:name "os 2 balance" ;
+        lv2:portProperty epp:hasStrictBounds ;
+        epp:rangeSteps 126 ;
+	lv2:default 0 ;
+	lv2:minimum -63 ;
+	lv2:maximum 63 ;
+	lv2:portProperty lv2:integer ;
+    ] , [
+	a lv2:InputPort ;
+	a lv2:ControlPort ;
+	lv2:index 9 ;
+	lv2:symbol "os_3_balance_9" ;
+	lv2:name "os 3 balance" ;
+        lv2:portProperty epp:hasStrictBounds ;
+        epp:rangeSteps 126 ;
+	lv2:default 0 ;
+	lv2:minimum -63 ;
+	lv2:maximum 63 ;
+	lv2:portProperty lv2:integer ;
+    ] , [
+	a lv2:InputPort ;
+	a lv2:ControlPort ;
+	lv2:index 10 ;
+	lv2:symbol "os_mix_10" ;
+	lv2:name "os mix" ;
         lv2:portProperty epp:hasStrictBounds ;
         epp:rangeSteps 100 ;
 	lv2:default 50 ;
@@ -132,9 +167,9 @@
     ] , [
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
-	lv2:index 8 ;
-	lv2:symbol "vco_attack_release_8" ;
-	lv2:name "vco attack/release" ;
+	lv2:index 11 ;
+	lv2:symbol "os_attack_release_11" ;
+	lv2:name "os attack/release" ;
         lv2:portProperty epp:hasStrictBounds ;
         epp:rangeSteps 127 ;
 	lv2:default 1 ;
@@ -144,9 +179,9 @@
     ] , [
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
-	lv2:index 9 ;
-	lv2:symbol "vco_3_modulation_index_9" ;
-	lv2:name "vco 3 modulation index" ;
+	lv2:index 12 ;
+	lv2:symbol "os_3_modulation_index_12" ;
+	lv2:name "os 3 modulation index" ;
         lv2:portProperty epp:hasStrictBounds ;
         epp:rangeSteps 10000 ;
 	lv2:default 0 ;
@@ -155,92 +190,50 @@
     ] , [
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
-	lv2:index 10 ;
-	lv2:symbol "vco_1_lowpass_highpass_10" ;
-	lv2:name "vco 1 lowpass/highpass" ;
-        lv2:portProperty epp:hasStrictBounds ;
-        epp:rangeSteps 18000 ;
-	lv2:default 0 ;
-	lv2:minimum -9000 ;
-	lv2:maximum 9000 ;
-	lv2:portProperty lv2:integer ;
-	units:unit [
-            a            units:Unit ;
-            units:name   "Hz" ;
-            units:symbol "Hz" ;
-            units:render "%f Hz"
-	] ;
-    ] , [
-	a lv2:InputPort ;
-	a lv2:ControlPort ;
-	lv2:index 11 ;
-	lv2:symbol "vco_2_lowpass_highpass_11" ;
-	lv2:name "vco 2 lowpass/highpass" ;
-        lv2:portProperty epp:hasStrictBounds ;
-        epp:rangeSteps 18000 ;
-	lv2:default 0 ;
-	lv2:minimum -9000 ;
-	lv2:maximum 9000 ;
-	lv2:portProperty lv2:integer ;
-	units:unit [
-            a            units:Unit ;
-            units:name   "Hz" ;
-            units:symbol "Hz" ;
-            units:render "%f Hz"
-	] ;
-    ] , [
-	a lv2:InputPort ;
-	a lv2:ControlPort ;
-	lv2:index 12 ;
-	lv2:symbol "vco_3_lowpass_highpass_12" ;
-	lv2:name "vco 3 lowpass/highpass" ;
-        lv2:portProperty epp:hasStrictBounds ;
-        epp:rangeSteps 18000 ;
-	lv2:default 0 ;
-	lv2:minimum -9000 ;
-	lv2:maximum 9000 ;
-	lv2:portProperty lv2:integer ;
-	units:unit [
-            a            units:Unit ;
-            units:name   "Hz" ;
-            units:symbol "Hz" ;
-            units:render "%f Hz"
-	] ;
-    ] , [
-	a lv2:InputPort ;
-	a lv2:ControlPort ;
 	lv2:index 13 ;
-	lv2:symbol "key_13" ;
-	lv2:name "key" ;
+	lv2:symbol "os_1_lowpass_highpass_13" ;
+	lv2:name "os 1 lowpass/highpass" ;
         lv2:portProperty epp:hasStrictBounds ;
-        epp:rangeSteps 127 ;
-	lv2:default 60 ;
-	lv2:minimum 0 ;
-	lv2:maximum 127 ;
+        epp:rangeSteps 18000 ;
+	lv2:default 0 ;
+	lv2:minimum -9000 ;
+	lv2:maximum 9000 ;
 	lv2:portProperty lv2:integer ;
+	units:unit [
+            a            units:Unit ;
+            units:name   "Hz" ;
+            units:symbol "Hz" ;
+            units:render "%f Hz"
+	] ;
     ] , [
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
 	lv2:index 14 ;
-	lv2:symbol "glissando_14" ;
-	lv2:name "glissando" ;
+	lv2:symbol "os_2_lowpass_highpass_14" ;
+	lv2:name "os 2 lowpass/highpass" ;
         lv2:portProperty epp:hasStrictBounds ;
-        epp:rangeSteps 600 ;
+        epp:rangeSteps 18000 ;
 	lv2:default 0 ;
-	lv2:minimum 0 ;
-	lv2:maximum 60 ;
+	lv2:minimum -9000 ;
+	lv2:maximum 9000 ;
 	lv2:portProperty lv2:integer ;
+	units:unit [
+            a            units:Unit ;
+            units:name   "Hz" ;
+            units:symbol "Hz" ;
+            units:render "%f Hz"
+	] ;
     ] , [
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
 	lv2:index 15 ;
-	lv2:symbol "vco_pitch_15" ;
-	lv2:name "vco pitch" ;
+	lv2:symbol "os_3_lowpass_highpass_15" ;
+	lv2:name "os 3 lowpass/highpass" ;
         lv2:portProperty epp:hasStrictBounds ;
-        epp:rangeSteps 126 ;
+        epp:rangeSteps 18000 ;
 	lv2:default 0 ;
-	lv2:minimum -63 ;
-	lv2:maximum 63 ;
+	lv2:minimum -9000 ;
+	lv2:maximum 9000 ;
 	lv2:portProperty lv2:integer ;
 	units:unit [
             a            units:Unit ;
@@ -252,8 +245,8 @@
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
 	lv2:index 16 ;
-	lv2:symbol "vco_3_feedback_bpm_16" ;
-	lv2:name "vco 3/feedback bpm" ;
+	lv2:symbol "key_16" ;
+	lv2:name "key" ;
         lv2:portProperty epp:hasStrictBounds ;
         epp:rangeSteps 127 ;
 	lv2:default 60 ;
@@ -264,41 +257,37 @@
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
 	lv2:index 17 ;
-	lv2:symbol "vco_3_level_17" ;
-	lv2:name "vco 3 level" ;
+	lv2:symbol "glissando_17" ;
+	lv2:name "glissando" ;
         lv2:portProperty epp:hasStrictBounds ;
-        epp:rangeSteps 90 ;
-	lv2:default 1 ;
-	lv2:minimum 0.1 ;
-	lv2:maximum 1 ;
+        epp:rangeSteps 600 ;
+	lv2:default 0 ;
+	lv2:minimum 0 ;
+	lv2:maximum 60 ;
+	lv2:portProperty lv2:integer ;
     ] , [
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
 	lv2:index 18 ;
-	lv2:symbol "vco_3_shift_18" ;
-	lv2:name "vco 3 shift" ;
+	lv2:symbol "os_pitch_18" ;
+	lv2:name "os pitch" ;
         lv2:portProperty epp:hasStrictBounds ;
         epp:rangeSteps 126 ;
 	lv2:default 0 ;
 	lv2:minimum -63 ;
 	lv2:maximum 63 ;
 	lv2:portProperty lv2:integer ;
+	units:unit [
+            a            units:Unit ;
+            units:name   "Hz" ;
+            units:symbol "Hz" ;
+            units:render "%f Hz"
+	] ;
     ] , [
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
 	lv2:index 19 ;
-	lv2:symbol "flanger_19" ;
-	lv2:name "flanger" ;
-        lv2:portProperty epp:hasStrictBounds ;
-        epp:rangeSteps 100 ;
-	lv2:default 0 ;
-	lv2:minimum 0 ;
-	lv2:maximum 1 ;
-    ] , [
-	a lv2:InputPort ;
-	a lv2:ControlPort ;
-	lv2:index 20 ;
-	lv2:symbol "feedback_20" ;
+	lv2:symbol "feedback_19" ;
 	lv2:name "feedback" ;
         lv2:portProperty epp:hasStrictBounds ;
         epp:rangeSteps 100 ;
@@ -309,8 +298,8 @@
     ] , [
 	a lv2:InputPort ;
 	a lv2:ControlPort ;
-	lv2:index 21 ;
-	lv2:symbol "feedback_shift_21" ;
+	lv2:index 20 ;
+	lv2:symbol "feedback_shift_20" ;
 	lv2:name "feedback shift" ;
         lv2:portProperty epp:hasStrictBounds ;
         epp:rangeSteps 48 ;
@@ -321,9 +310,18 @@
     ] , [
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
+	lv2:index 21 ;
+	lv2:symbol "os_1_out_21" ;
+	lv2:name "os 1 out" ;
+	lv2:default -60 ;
+	lv2:minimum -60 ;
+	lv2:maximum 0 ;
+    ] , [
+	a lv2:OutputPort ;
+	a lv2:ControlPort ;
 	lv2:index 22 ;
-	lv2:symbol "vco_1_out_22" ;
-	lv2:name "vco 1 out" ;
+	lv2:symbol "os_2_out_22" ;
+	lv2:name "os 2 out" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
 	lv2:maximum 0 ;
@@ -331,8 +329,8 @@
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
 	lv2:index 23 ;
-	lv2:symbol "vco_2_out_23" ;
-	lv2:name "vco 2 out" ;
+	lv2:symbol "os_3_out_23" ;
+	lv2:name "os 3 out" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
 	lv2:maximum 0 ;
@@ -340,16 +338,7 @@
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
 	lv2:index 24 ;
-	lv2:symbol "vco_3_out_24" ;
-	lv2:name "vco 3 out" ;
-	lv2:default -60 ;
-	lv2:minimum -60 ;
-	lv2:maximum 0 ;
-    ] , [
-	a lv2:OutputPort ;
-	a lv2:ControlPort ;
-	lv2:index 25 ;
-	lv2:symbol "total_out_left_25" ;
+	lv2:symbol "total_out_left_24" ;
 	lv2:name "total out left" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
@@ -357,8 +346,8 @@
     ] , [
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
-	lv2:index 26 ;
-	lv2:symbol "total_out_right_26" ;
+	lv2:index 25 ;
+	lv2:symbol "total_out_right_25" ;
 	lv2:name "total out right" ;
 	lv2:default -60 ;
 	lv2:minimum -60 ;
@@ -366,13 +355,13 @@
     ] , [
 	a lv2:OutputPort ;
 	a lv2:AudioPort ;
-	lv2:index 27 ;
+	lv2:index 26 ;
 	lv2:symbol "out0" ;
 	lv2:name "out0" ;
     ] , [
 	a lv2:OutputPort ;
 	a lv2:AudioPort ;
-	lv2:index 28 ;
+	lv2:index 27 ;
 	lv2:symbol "out1" ;
 	lv2:name "out1" ;
     ]

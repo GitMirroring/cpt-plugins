@@ -13,14 +13,16 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+########## https://faustlv2.bitbucket.io/cptmelosynth ##########
+
 @prefix doap: <http://usefulinc.com/ns/doap#> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix lv2:  <http://lv2plug.in/ns/lv2core#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://faustlv2.bitbucket.io/cptmelogold>
+<https://faustlv2.bitbucket.io/cptmelosynth>
     a lv2:Plugin ;
-    lv2:binary <cptmelogold.so> ;
-    rdfs:seeAlso <cptmelogold.ttl> .
+    lv2:binary <cptmelosynth.so> ;
+    rdfs:seeAlso <cptmelosynth.ttl> .
 
 <https://savannah.nongnu.org/projects/cpt-plugins/> a lv2:FilterPlugin .

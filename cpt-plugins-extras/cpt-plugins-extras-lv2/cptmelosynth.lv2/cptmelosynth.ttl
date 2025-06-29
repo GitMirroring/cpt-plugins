@@ -23,16 +23,16 @@
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix units: <http://lv2plug.in/ns/extensions/units#> .
 @prefix urid:  <http://lv2plug.in/ns/ext/urid#> .
-<https://faustlv2.bitbucket.io/cptmelogold>
+<https://faustlv2.bitbucket.io/cptmelosynth>
        a lv2:Plugin ;
-       doap:name "cptmelogold" ;
-       lv2:binary <cptmelogold.so> ;
+       doap:name "cptmelosynth" ;
+       lv2:binary <cptmelosynth.so> ;
        lv2:requiredFeature urid:map ;
        lv2:optionalFeature epp:supportsStrictBounds ;
        lv2:optionalFeature lv2:hardRTCapable ;
        doap:maintainer [ foaf:name "Johannes Merten" ] ;
-       rdfs:comment "melo gold" ;
-       doap:revision "0.10" ;
+       rdfs:comment "melo synth" ;
+       doap:revision "0.11" ;
        doap:license "GPL 3.0 or later" ;
     lv2:port [
 	a lv2:InputPort ;
@@ -549,8 +549,8 @@
 	a lv2:OutputPort ;
 	a lv2:ControlPort ;
 	lv2:index 44 ;
-	lv2:symbol "_x55e5a02d7c70_44" ;
-	lv2:name "0x55e5a02d7c70" ;
+	lv2:symbol "_x55e4a370ea80_44" ;
+	lv2:name "0x55e4a370ea80" ;
 	lv2:default 0 ;
 	lv2:minimum 0 ;
 	lv2:maximum 16 ;
