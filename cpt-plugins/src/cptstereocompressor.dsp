@@ -19,10 +19,10 @@ declare name "cptstereocompressor";
 declare description "compressor filter";
 declare author "Johannes Merten";
 declare copyright "Johannes Merten (coldemail@posteo.net)";
-declare version "0.14";
+declare version "0.15";
 declare license "GPL 3.0 or later";
 
-//link the librarys
+//link the libraries
 ba = library("basics.lib");
 si = library("signals.lib");
 co = library("compressors.lib");

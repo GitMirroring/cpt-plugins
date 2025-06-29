@@ -19,10 +19,10 @@ declare name "cptphaser";
 declare description "phaser filter";
 declare author "Johannes Merten";
 declare copyright "Johannes Merten (coldemail@posteo.net)";
-declare version "0.13";
+declare version "0.14";
 declare license "GPL 3.0 or later";
 
-//link the librarys
+//link the libraries
 ma = library("math.lib");
 en = library("envelopes.lib");
 ba = library("basics.lib");

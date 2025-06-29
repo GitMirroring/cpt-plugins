@@ -19,10 +19,10 @@ declare name "cptlowpass";
 declare description "lowpass filter";
 declare author "Johannes Merten";
 declare copyright "Johannes Merten (coldemail@posteo.net)";
-declare version "0.14";
+declare version "0.15";
 declare license "GPL 3.0 or later";
 
-//link the librarys
+//link the libraries
 si = library("signals.lib");
 fi = library("effect.lib");
 cptbasics = library("lib/basics.lib");

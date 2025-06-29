@@ -19,10 +19,10 @@ declare name "cptstereo1176r4limiter";
 declare description "1176_R4 limiter  filter";
 declare author "Johannes Merten";
 declare copyright "Johannes Merten (coldemail@posteo.net)";
-declare version "0.11";
+declare version "0.12";
 declare license "GPL 3.0 or later";
 
-//link the librarys
+//link the libraries
 co = library("compressors.lib");
 cptbasics = library("lib/basics.lib");
 

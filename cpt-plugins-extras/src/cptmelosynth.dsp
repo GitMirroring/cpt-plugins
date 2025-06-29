@@ -23,7 +23,7 @@ declare copyright "Johannes Merten (coldemail@posteo.net)";
 declare version "0.11";
 declare license "GPL 3.0 or later";
 
-
+//link the libraries
 si = library("signals.lib");
 ba = library("basics.lib");
 ma = library("maths.lib");
@@ -33,6 +33,7 @@ no = library("noises.lib");
 pm = library("physmodels.lib");
 fi = library("effect.lib");
 
+// constants used in this program
 constant = environment {
   nchannels = 2;//number of channels
   nsteps = 16;//number of steps

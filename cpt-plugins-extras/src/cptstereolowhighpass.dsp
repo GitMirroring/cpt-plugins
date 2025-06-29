@@ -19,10 +19,10 @@ declare name "cptstereolowhighpass";
 declare description "stereo lowpass highpass filter";
 declare author "Johannes Merten";
 declare copyright "Johannes Merten (coldemail@posteo.net)";
-declare version "0.13";
+declare version "0.14";
 declare license "GPL 3.0 or later";
 
-//link the librarys
+//link the libraries
 si = library("signals.lib");
 fi = library("effect.lib");
 cptbasics = library("lib/basics.lib");
@@ -55,4 +55,3 @@ process = (cptbasics.bargraphinput(0) :
 	   cptbasics.stereodrywetmonofx (1, highpass * (reversechannels==0) + (lowpass * (reversechannels==1))) : 
 	   cptbasics.bargraphoutput(1));
 
-			   

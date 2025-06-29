@@ -19,10 +19,10 @@ declare name "cptstereodelay";
 declare description "stereo delay filter";
 declare author "Johannes Merten";
 declare copyright "Johannes Merten (coldemail@posteo.net)";
-declare version "0.12";
+declare version "0.13";
 declare license "GPL 3.0 or later";
 
-//link the librarys
+//link the libraries
 si = library("signals.lib");
 fi = library("effect.lib");
 ma = library("maths.lib");
