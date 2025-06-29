@@ -45,6 +45,7 @@ cptpulse (amplification filter)
 cptstereo1176r4limiter (stereo limiter filter)
 cptstereodelay (stereo delay filter)
 cptstereolowhighpass (stereo lowpass/highpass filter)
+cptwasp (distortion filter)
 
 
 for building and installing instructions, see INSTALL file
