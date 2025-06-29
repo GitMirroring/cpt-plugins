@@ -16,11 +16,11 @@
     */
 
 
-declare name "cptmelogold";
-declare description "melo gold";
+declare name "cptmelosynth";
+declare description "melo synth";
 declare author "Johannes Merten";
 declare copyright "Johannes Merten (coldemail@posteo.net)";
-declare version "0.10";
+declare version "0.11";
 declare license "GPL 3.0 or later";
 
 
