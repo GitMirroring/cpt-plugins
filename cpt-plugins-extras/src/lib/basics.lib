@@ -72,7 +72,7 @@ balanceslider = hslider("[-5][lv2: integer]effect balance",0,-100,100,1) /100;
 
 //input and output bargraphs
 //input bargraph, i = number of channel 
-bargraphinput(i) = _ <: attach(_,abs : ba.linear2db : hbargraph("[-2]input %i",-60,0));
+bargraphinput(i) = _ <: attach(_,abs : ba.linear2db : hbargraph("[-2]input %inputn",-60,0)) with {inputn = i + 1;};
 
 //output bargraph, i = number of channel
-bargraphoutput(i) = _ <: attach(_,abs : ba.linear2db : hbargraph("[-3]output %i",-60,0));
+bargraphoutput(i) = _ <: attach(_,abs : ba.linear2db : hbargraph("[-3]output %outputn",-60,0)) with {outputn = i + 1;};
