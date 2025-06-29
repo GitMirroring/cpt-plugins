@@ -19,7 +19,7 @@ declare name "cptchannelspectrumanalyzer";
 declare description "channel spectrum analyzer";
 declare author "Johannes Merten";
 declare copyright "Johannes Merten (coldemail@posteo.net)";
-declare version "0.12";
+declare version "0.13";
 declare license "GPL 3.0 or later";
 
 //link the libraries
@@ -35,7 +35,7 @@ constant = environment {
 	   };
 
 //bar graph for each band
-bargraphoutput(channeln,band) = bandsGroup(
+bargraphoutput(channel,band) = bandsGroup(
 				  _ <: attach(_,(
 					       //enable peakhold if checked
 					       select2(peakholdcheckbox,_,peakhold(constant.peakrelease)) :
@@ -52,8 +52,11 @@ bargraphoutput(channeln,band) = bandsGroup(
   //order of bands, starting with 10
   nbandorder =  10 + constant.nbands-band;
 
-  //bandnumber to display
+  //band number to display
   bandn = constant.nbands-band+1;
+
+  //channel number to display
+  channeln = channel + 1 ;
 
    //a checkbox for preak hold
   peakholdcheckbox = checkbox("channel %channeln peak hold");
