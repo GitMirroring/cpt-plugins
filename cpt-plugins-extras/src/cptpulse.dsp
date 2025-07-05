@@ -19,34 +19,59 @@ declare name "cptpulse";
 declare description "pulse amp filter";
 declare author "Johannes Merten";
 declare copyright "Johannes Merten (coldemail@posteo.net)";
-declare version "0.12";
+declare version "0.13";
 declare license "GPL 3.0 or later";
 
 //link the libraries
-si = library("signals.lib");
 ba = library("basics.lib");
 ma = library("maths.lib");
+si = library("signals.lib");
+fi = library("effect.lib");
+os = library("oscillators.lib");
 cptbasics = library("lib/basics.lib");
 
 // constants used in this program
 constant = environment {
 	     nchannels = 2;// number of channels; 1 for mono, 2 for stereo
+	     peak_bandwidth = 200;// the bandwidth for applying the peak
 	   };
 
 // the pulse
-pulse = ba.pulsen(n,p)
-with {
-  // a slider for the pulse length
-  lengthn = hslider("[1]pulse length",1,0.01,1,0.01);
+//a slider for the frequency of the pulse effect
+pulsefreq = hslider("[1][lv2:integer]frequency", 0, 0, 20000, 1) : si.smoo;
 
-  n = ma.SR * lengthn; //the pulse length in samples
-  p = n*2; //the period
+pulse = _<:(square)*_
+with {
+
+  //a low frequency square wave
+  square = os.lf_squarewave(pulsefreq);
+};
+
+//higphass filter
+highpass = fi.highpass(1,1+(pulsefreq*(highpassfactor/100))) with {
+
+  //a slider for the highpass factor
+  highpassfactor = hslider("[3][lv2:integer]highpass factor", 0, 0, 100, 1) : si.smoo;
+};
+
+//lowpass filter
+lowpass = fi.lowpass(1, 1+20000-(pulsefreq*(lowpassfactor/100))) with {
+
+  //a slider for the lowpass factor
+  lowpassfactor = hslider("[4][lv2:integer]lowpass factor", 0, 0, 100, 1) : si.smoo;
+};
+
+//peak filter
+peak =  fi.peak_eq(peaklevel/3, 1+pulsefreq, constant.peak_bandwidth) with {
+
+  //a slider for the peak factor
+  peaklevel = hslider("[5][lv2:integer]peak factor", 0, 0, 100, 1) : si.smoo;
 };
 
 // the process, that is going to be executed; contains the functions that are described before
 // constant.nchannels in parallel
 process = par(i, constant.nchannels, cptbasics.bargraphinput(i) :
 				     
-				     cptbasics.stereodrywetmonofx (i, pulse * _) :
+				     cptbasics.stereodrywetmonofx (i, pulse : lowpass : highpass : peak) :
 				     
 				     cptbasics.bargraphoutput(i));
