@@ -32,7 +32,7 @@
        lv2:optionalFeature lv2:hardRTCapable ;
        doap:maintainer [ foaf:name "Johannes Merten" ] ;
        rdfs:comment "pulse amp filter" ;
-       doap:revision "0.13" ;
+       doap:revision "0.14" ;
        doap:license "GPL 3.0 or later" ;
     lv2:port [
 	a lv2:OutputPort ;
