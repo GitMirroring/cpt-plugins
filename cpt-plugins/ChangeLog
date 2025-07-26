@@ -7,7 +7,20 @@
     A copy of the license is included in the section entitled "GNU
     Free Documentation License".
 
-
+    Version 0.13 (2025-07-27):
+    *added: cptwah
+    *all filters: range for sliders of dry-wet and effect balance changed
+    *all filters: input and output numbers of bargraphs now starting with 1
+    *cptflanger: complete rewrite
+    *cptphaser: complete rewrite
+    *cptdelay: now with smooth delay, new parameter for randomizing feedback
+    *cptdelay: changed minimum delay time from 300 to 500 bpm
+    *cptchannnelspectrumanalyzer: channel numbers now starting with 1
+    *cpthighpass: maximum of cutoff frequency is now 20000 Hz
+    *cptlowpass: maximum of cutoff frequency is now 20000 Hz
+    *INSTALL file: added more build instructions, fixes
+    *minor code fixes and clean-ups
+    
     Version 0.12 (2025-01-24):
     * cptreverb: added output limiter
     

@@ -7,6 +7,19 @@
     A copy of the license is included in the section entitled "GNU
     Free Documentation License".
 
+    Version 0.13 (2025-07-27):
+    *added: cptwasp
+    *all filters: range for sliders of dry-wet and effect balance changed
+    *all filters: input and output numbers of bargraphs now starting with 1
+    *cptstereodelay: now with smooth delay, new parameter for randomizing feedback
+    *cptstereodelay: changed minimum delay time from 300 to 500 bpm
+    *cptmelogold is now cptmelosynth
+    *cptdronesynth: feedback effect fixed
+    *cptdronesynth: flanger effect removed (please use seperate effects instead)
+    *cptdronesynth: label changes
+    *INSTALL file: added more build instructions, fixes
+    *minor code fixes and clean-ups
+    
     
     Version 0.12 (2025-03-27):
     * added cptmelogold
