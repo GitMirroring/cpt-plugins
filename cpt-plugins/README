@@ -52,6 +52,7 @@ cptreverb (reverb filter)
 cptspectrumanalyzer (analyzer)
 cptstereocompressor (stereo compressor filter)
 cptstereolimiter (stereo limiter filter)
+cptwah (wah filter)
 
 
 for building and installing instructions, see INSTALL file
