@@ -1,0 +1,35 @@
+cpt-plugins is a set of plugins which are pre-compiled in LV2 format. The source code is available in Faust *.dsp format.
+
+The goal of cpt-plugins is to offer often used filters and analyzers that are only using standard user interface elements. As an addition there is cpt-plugins-extras for more artistic filters and instruments.
+
+
+For using the plugins, a LV2 host is needed.
+
+PLUGINS (MASTER)
+
+cptchannnelspectrumanalyzer (analyzer)
+cptdelay (delay filter)
+cptflanger (flanger filter)
+cptgraphicalequalizer (equalizer filter)
+cpthighpass (highpass filter)
+cptlowpass (lowpass filter)
+cptoverdrive (overdrive filter)
+cptphaser (phaser filter)
+cptresonance (resonance filter)
+cptreverb (reverb filter)
+cptspectrumanalyzer (analyzer)
+cptstereocompressor (stereo compressor filter)
+cptstereolimiter (stereo limiter filter)
+cptwah (wah filter)
+
+
+PLUGINS (EXTRAS)
+
+cptbitcrusher (distortion filter)
+cptdronesynth (instrument)
+cptmelosynth (instrument)
+cptpulse (amplification filter)
+cptstereo1176r4limiter (stereo limiter filter)
+cptstereodelay (stereo delay filter)
+cptstereolowhighpass (stereo lowpass/highpass filter)
+cptwasp (wasp filter)
